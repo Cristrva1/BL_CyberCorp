@@ -1,0 +1,14 @@
+modo = "simulacion"
+sede = "aula"
+datos = "../.local/defensa"
+puerto = 8770
+intervalo_segundos = 900
+vigencia_segundos = 3600
+max_bytes = 65536
+timeout_segundos = 5
+certificado_min_dias = 21
+respaldo_max_horas = 24
+restauracion_max_dias = 30
+parches_max_dias = 14
+max_denegaciones = 25
+activos = {portal = "web", identidad = "iam", registros = "datos", estaciones = "endpoint", plataforma = "nube"}

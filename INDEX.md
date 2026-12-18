@@ -3,6 +3,7 @@
 | Necesidad | Fuente principal |
 |---|---|
 | Empezar, configurar o resolver un fallo | [README](README.md) |
+| Verificar controles de forma periódica | [Defensa continua](docs/DEFENSA.md) · [Workflow](.github/workflows/defensa.yml) · [Política](defensa/politica.py) · [Motor](defensa/motor.py) |
 | Alcance y criterios verificables | [Contrato](PROJECT.md) · [Decisiones](HUMAN_DECISIONS.md) · [Plan único](PLAN.md) |
 | Localizar los 48 originales y sus diferencias | [Kit original](LEEME.md) · [Manifiesto](docs/inventario-original.json) · [Análisis](docs/ANALISIS.md) |
 | Preparar la formación y el despliegue organizacional | [Curso y 90 días](docs/CURSO.md) · [Plantillas](operacion/Plantillas.md) |
