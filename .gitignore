@@ -8,6 +8,9 @@ __pycache__/
 .local/
 salida-ci/
 *.privado.toml
+*.privado.json
+*.dpapi
+*.privado.yml
 entradas/
 .taste-skill/
 tmp/

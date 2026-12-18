@@ -51,6 +51,8 @@ En evaluar o informe, la salida 0 significa controles conformes y sin casos abie
 
 ## Conectar evidencia privada
 
+El [piloto manual](PILOTO.md) añade dos adaptadores de lectura y un acuse privado. Las instrucciones siguientes describen el contrato general para otras fuentes. La plantilla horaria de ejecutor permanente sigue inactiva.
+
 Falta identificar las fuentes autorizadas, su dueño, los umbrales acordados, el plazo de conservación y el entorno privado. No utilizar la rama pública para registrar activos o exportaciones. El módulo consume archivos locales firmados, sin API de red. El sistema que genera los datos debe encargarse de traducir sus propios reportes, con acceso mínimo, al contrato siguiente.
 
 - Copia [el ejemplo de configuración](../config/evidencia.toml.example) en una ruta privada. Indica sede, activos, directorio persistente privado, ventana de autorización en UTC y límites. La fecha de muestra está vencida deliberadamente. Utiliza carpetas separadas para inventarios distintos. La ruta de datos se interpreta desde el TOML. El puerto está reservado para compatibilidad de configuración y no se abre.

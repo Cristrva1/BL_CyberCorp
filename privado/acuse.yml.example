@@ -1,0 +1,48 @@
+name: Verificar acuse privado
+on:
+  workflow_dispatch:
+    inputs:
+      corte:
+        required: true
+        type: string
+      sello:
+        required: true
+        type: string
+      firma:
+        required: true
+        type: string
+permissions: {}
+concurrency:
+  group: verificacion-privada
+  cancel-in-progress: false
+jobs:
+  validar:
+    if: github.event.repository.private == true && github.ref == 'refs/heads/main' && github.actor_id == github.repository_owner_id && github.run_attempt == '1'
+    runs-on: [self-hosted, cybercorp-efimero]
+    timeout-minutes: 2
+    steps:
+      - name: Comprobar procedencia y vigencia
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$HOME/externals/node24/bin/node" <<'JS'
+          const crypto = require('node:crypto');
+          const env = process.env;
+          try {
+            const { corte, sello, firma } = JSON.parse(require('node:fs').readFileSync(env.GITHUB_EVENT_PATH)).inputs;
+            if (![corte, sello, firma].every(x => typeof x === 'string') ||
+                !/^[0-9]{10}$/.test(corte) || !/^[a-f0-9]{64}$/.test(sello) ||
+                !/^[A-Za-z0-9+/]{512}$/.test(firma)) throw Error();
+            const edad = Math.floor(Date.now() / 1000) - Number(corte);
+            if (edad < -60 || edad > 600) throw Error();
+            const texto = ['v1', env.GITHUB_REPOSITORY_ID, env.GITHUB_SHA, corte, sello].join('|');
+            const clave = crypto.createPublicKey({key: Buffer.from('__PUBLICA_DER__','base64'), format:'der', type:'spki'});
+            if (!crypto.verify('sha256', Buffer.from(texto), {
+              key: clave, padding: crypto.constants.RSA_PKCS1_PSS_PADDING, saltLength: 32
+            }, Buffer.from(firma, 'base64'))) throw Error();
+          } catch {
+            console.log('Acuse rechazado.');
+            process.exit(1);
+          }
+          console.log('Acuse válido. Consultar el dictamen exclusivamente en el origen.');
+          JS
