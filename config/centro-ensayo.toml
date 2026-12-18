@@ -1,0 +1,10 @@
+sede = "ensayo"
+datos = "../.local/ensayo"
+modo = "simulacion"
+limite_tareas = 42
+presupuesto = 80
+max_bytes = 65536
+timeout_segundos = 30
+puerto_local = 11434
+modelo = "gemma4:e4b"
+max_consultas = 2

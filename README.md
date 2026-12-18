@@ -1,5 +1,16 @@
 # CyberCorp · aula de defensa
 
+## Centro de operaciones
+
+El [centro de práctica](docs/CENTRO.md) reúne el observatorio Honeycomb, los expedientes, 27 controles, diez mesas y 113 perfiles virtuales. El panel separa tres pruebas locales y 33 simulaciones de política. La IA local es opcional. Los agregados pasivos y la práctica HTTP en esta PC tienen diarios independientes.
+
+```powershell
+python -B -m centro simular incidente ejercicio-01
+Start-Process .local/centro/aula/simulacion/panel.html
+```
+
+Consulta el [plan de adopción y pendientes](PLAN.md), los [controles](docs/CONTROLES.md), [Honeycomb](docs/HONEYCOMB.md), el [consejo de agentes](docs/CONSEJO.md) y la [guía de restauración](docs/RESPALDO_CENTRO.md).
+
 ## Defensa continua
 
 [Guía de supervisión y alcance](docs/DEFENSA.md) · [Ejecuciones en GitHub Actions](https://github.com/Cristrva1/BL_CyberCorp/actions/workflows/defensa.yml) · [Workflow](.github/workflows/defensa.yml)

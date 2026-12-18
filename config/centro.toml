@@ -1,0 +1,10 @@
+sede = "aula"
+datos = "../.local/centro"
+modo = "simulacion"
+limite_tareas = 49
+presupuesto = 1000
+max_bytes = 262144
+timeout_segundos = 60
+puerto_local = 11434
+modelo = "gemma4:e2b"
+max_consultas = 2
