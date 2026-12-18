@@ -1,31 +1,74 @@
-# CyberCorp · aula de defensa
+# BL CyberCorp · Laboratorios y centro de ciberdefensa
 
-## Centro de operaciones
+CyberCorp permite practicar la respuesta a incidentes, evaluar controles defensivos y revisar la evidencia de cada decisión. Puedes empezar en una sola PC con datos ficticios. **La práctica predeterminada funciona sin credenciales, modelos de IA ni conexiones a sistemas externos.**
 
-El [centro de práctica](docs/CENTRO.md) reúne el observatorio Honeycomb, los expedientes, 27 controles, diez mesas y 113 perfiles virtuales. El panel separa tres pruebas locales y 33 simulaciones de política. La IA local es opcional. Los agregados pasivos y la práctica HTTP en esta PC tienen diarios independientes.
+[Inicio rápido](#inicio-rápido) · [Aula supervisada](#aula-supervisada) · [Plan y pendientes](PLAN.md) · [Mapa del proyecto](INDEX.md) · [GitHub Actions](https://github.com/Cristrva1/BL_CyberCorp/actions/workflows/defensa.yml)
+
+| Quiero… | Herramienta | Resultado |
+|---|---|---|
+| Seguir un incidente hasta su revisión | [Centro de operaciones](docs/CENTRO.md) | Panel HTML con nueve vistas, expedientes y evidencia JSON |
+| Practicar en equipo con un instructor | [Aula supervisada](#aula-supervisada) | Tres laboratorios locales y cinco espacios de trabajo |
+| Evaluar web, identidad, datos, equipos y nube | [Defensa continua](docs/DEFENSA.md) | 16 controles sobre métricas sintéticas o exportaciones autorizadas |
+| Comparar señales entre sensores | [Honeycomb](docs/HONEYCOMB.md) | Agregados por hora, salud de los sensores y [tendencias](docs/TENDENCIAS.md) |
+| Revisar decisiones por función | [Equipo](docs/EQUIPO.md) y [consejo](docs/CONSEJO.md) | 113 perfiles virtuales con responsables, supervisores y límites |
+
+## Inicio rápido
+
+Necesitas **Python 3.11 o posterior con SQLite** y permiso de escritura en la carpeta del proyecto. En PowerShell, desde la raíz del repositorio, ejecuta esta demostración. Cada ejecución crea una carpeta nueva y conserva los expedientes anteriores.
 
 ```powershell
-python -B -m centro simular incidente ejercicio-01
-Start-Process .local/centro/aula/simulacion/panel.html
+python --version
+$demo = Join-Path .local ("demo-" + [guid]::NewGuid().ToString("N"))
+python -B -m centro ci $demo
+if ($LASTEXITCODE -ne 0) { throw "No se completó el ejercicio." }
+python -B -m centro verificar "$demo/aula/simulacion/informe.json"
+if ($LASTEXITCODE -ne 0) { throw "Revisa la integridad del informe." }
+Start-Process "$demo/aula/simulacion/panel.html"
 ```
 
-Consulta el [plan de adopción y pendientes](PLAN.md), los [controles](docs/CONTROLES.md), [Honeycomb](docs/HONEYCOMB.md), el [consejo de agentes](docs/CONSEJO.md) y la [guía de restauración](docs/RESPALDO_CENTRO.md).
+El panel abre el último **corte**, una instantánea del ejercicio. Usa el selector superior para recorrer los tres momentos de la sede `aula`.
+
+| Corte | Qué comprobar en el panel |
+|---|---|
+| Incidente | En **Casos** aparecen 40 expedientes. Proceden de [27 controles técnicos](docs/CONTROLES.md), diez ejercicios de mesa y tres sensores. |
+| Sin señal | En **Dictámenes** los responsables se abstienen por falta de evidencia. Los casos siguen abiertos. |
+| Normal | Los 40 expedientes quedan para revisión humana. Abre **CT-01** y compara su resultado con el primer corte. |
+
+En **Laboratorios** hay 36 fichas. Las tres primeras ejecutan las pruebas del aula. Las otras 33 evalúan escenarios simulados. El segundo panel, en `$demo/ensayo/simulacion/panel.html`, muestra además una pausa por presupuesto. Cada sede conserva su propio diario SQLite.
+
+Para trabajar con un diario persistente, sigue el [ejercicio paso a paso](docs/CENTRO.md#primer-ejercicio). Incluye comandos para pausar, reanudar, cerrar un caso y regenerar el panel.
+
+## Motores y modos de uso
+
+**Coordinación de agentes.** El centro aplica reglas reproducibles por defecto. Los 113 perfiles representan puestos y responsabilidades. El modelo local es opcional y solo se consulta al seleccionar una tarea con `--ia` o un puesto con `--consejo`. Si ya tienes Ollama en esta PC y el modelo indicado en [centro.toml](config/centro.toml), puedes revisar una tarea ficticia en dos turnos del mismo modelo, uno como autor y otro como revisor.
+
+```powershell
+python -B -m centro simular incidente revision-01 --ia CT-01
+```
+
+Abre la ruta del panel que aparece en la consola y selecciona **Evidencia**. Ahí puedes consultar el modelo y sus dictámenes. La revisión humana sigue siendo necesaria para cerrar el caso. Consulta los [límites del modelo local](docs/CENTRO.md#modelo-opcional).
+
+**Honeycomb.** El modo `simulacion` usa datos ficticios. El modo `loopback` sirve tres respuestas fijas de portal, SaaS y API en esta PC durante una ventana acotada. El modo `agregados` analiza archivos locales saneados cuya procedencia debe verificar el operador. Cada modo tiene un diario separado. Los nueve señuelos adicionales y el alojamiento público siguen [en planificación](PLAN.md). Consulta la [configuración de los tres modos](docs/CENTRO.md#orígenes-y-configuración).
 
 ## Defensa continua
 
-Para el piloto manual con evidencia real, consulta [Recolección privada y acuse firmado](docs/PILOTO.md). La configuración de cada instalación y sus informes permanecen fuera de Git.
+El [workflow público](.github/workflows/defensa.yml) está programado para las **12:17 UTC** de cada día. También se ejecuta al actualizar `main` o al iniciarlo manualmente en esa rama. En Ubuntu y Windows verifica el kit, ejecuta las pruebas y genera informes sintéticos del centro y del motor de defensa. Los informes HTML y JSON se conservan siete días en [GitHub Actions](https://github.com/Cristrva1/BL_CyberCorp/actions/workflows/defensa.yml).
 
-[Guía de supervisión y alcance](docs/DEFENSA.md) · [Ejecuciones en GitHub Actions](https://github.com/Cristrva1/BL_CyberCorp/actions/workflows/defensa.yml) · [Workflow](.github/workflows/defensa.yml)
+Para repetir localmente las pruebas y los seis ciclos del motor de defensa, usa una carpeta de salida nueva.
 
-En la rama principal, GitHub Actions comprueba el kit y ejecuta pruebas defensivas programadas en Linux y Windows. Simula incidentes, pérdida de telemetría y recuperación con métricas ficticias de aplicaciones, identidades, bases de datos, equipos y nube. Cada ejecución publica un resumen y reportes HTML y JSON de práctica. Las mediciones privadas se procesan por separado.
+```powershell
+python -B -m unittest discover -s tests -v
+python -B -m defensa ci .local/mi-ensayo
+Start-Process .local/mi-ensayo/aula/incidente/informe.html
+```
 
-Para reproducir los seis ciclos desde la raíz, usa `python -B -m defensa ci .local/mi-ensayo` con una carpeta de salida nueva. Abre el informe `.local/mi-ensayo/aula/incidente/informe.html`. El módulo funciona sin cambiar los expedientes existentes del aula.
+**Piloto privado.** El [piloto manual](docs/PILOTO.md) recoge tres métricas de un equipo Windows y el conteo de alertas críticas abiertas de Dependabot de un repositorio autorizado. Un acuse válido confirma la recepción del resultado firmado. Consulta el informe local para conocer el estado de los controles. Mantén las configuraciones, claves y mediciones de cada instalación fuera de Git.
 
-## Práctica supervisada
+## Aula supervisada
 
 Consola de práctica para que una pareja siga un lead ficticio, tome decisiones ante cambios de privilegios y verifique una corrección de privacidad. El instructor maneja una PC y puede separar cinco expedientes de grupo. [Análisis de los documentos](docs/ANALISIS.md) · [Curso y evaluación](docs/CURSO.md) · [Pruebas y evidencia](docs/TESTING.md) · [Mapa del proyecto](INDEX.md).
 
-## Iniciar en Windows
+### Iniciar en Windows
 
 Extrae la carpeta completa en una ubicación local con permiso de escritura. El único requisito para el aula es Python 3.11 o posterior con SQLite. Desde la carpeta que contiene este archivo, abre PowerShell y ejecuta
 
@@ -39,7 +82,7 @@ Entra en [CyberCorp](http://127.0.0.1:8765/) desde esta misma PC. Si ya hay una 
 
 ![Inicio de la consola](docs/evidencia/inicio.png)
 
-## Primera práctica
+### Primera práctica
 
 1. White elige el espacio y pulsa **Abrir acta**. Escribe el objetivo y tres alias ficticios diferentes. El acta fija la huella de los programas y el material, la ventana, las exclusiones y el contacto de aula. Solo se simula la aprobación. Si aparecen datos reales, inestabilidad o una pérdida de señales, entra en **Acta de alcance**, pausa con motivo y confirma la estabilidad antes de reanudar.
 2. En **Portal y CRM** ejecuta la prueba. Busca el identificador de correlación, las denegaciones, el acuse incierto, la confirmación única y la lectura del registro restaurado. [Criterios del flujo](docs/FLUJO.md).
@@ -49,7 +92,7 @@ Entra en [CyberCorp](http://127.0.0.1:8765/) desde esta misma PC. Si ya hay una 
 
 El resultado inicial es 0/13 hasta que se ejecutan las prácticas. Cada unidad tiene un dueño didáctico, un motivo y referencias a eventos. Un resultado parcial merece revisión. El número de unidades demostradas mide el guion local, aunque queden decisiones de seguimiento. Ningún indicador acredita producción. Cada repetición evaluada usa un expediente nuevo.
 
-## Configuración
+### Configuración del aula
 
 Todas las claves TOML son obligatorias. Para elegir otra sede usa `python -B -m cyber --config config/ensayo.toml servir` y abre [ensayo](http://127.0.0.1:8766/). [Aula](config/aula.toml) y [ensayo](config/ensayo.toml) tienen destinos, grupos, ventanas y límites distintos. Usa una copia de configuración para personalizar. La aplicación rechaza otros modos, claves desconocidas y valores inválidos.
 
@@ -66,7 +109,10 @@ Todas las claves TOML son obligatorias. Para elegir otra sede usa `python -B -m 
 
 ## Respaldo y recuperación
 
-Usa la [guía de conservación](docs/DATA_RECOVERY.md). La exportación individual sirve para revisión. Para continuidad se necesita una copia SQLite de la sede. Los datos de trabajo están en `.local/` de manera predeterminada. No se borran al cerrar el navegador o archivar. White revisa al cierre qué conservar y durante cuánto tiempo. Cualquier plazo institucional debe acordarse por separado.
+El HTML y el JSON permiten revisar un resultado. Para recuperar el historial necesitas una copia de la base SQLite correspondiente. Los datos locales permanecen en `.local/` al cerrar el navegador.
+
+- **Centro de operaciones.** Sigue la [guía de respaldo del centro](docs/RESPALDO_CENTRO.md). Conserva la huella SHA-256 por separado y restaura en una carpeta vacía con la misma sede y modo.
+- **Aula supervisada.** Sigue la [guía de conservación del aula](docs/DATA_RECOVERY.md). White y el responsable de la sede acuerdan qué conservar y durante cuánto tiempo.
 
 ## Si algo falla
 
