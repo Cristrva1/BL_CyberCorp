@@ -15,7 +15,7 @@ from unittest.mock import patch
 from cyber.base import serial
 from defensa import motor
 from defensa.informes import conforme, exportar, verificar
-from defensa.politica import DEFAULT, REGLAS, cargar, simular
+from defensa.politica import DEFAULT, REGLAS, cargar, recibir, simular
 
 
 class Defensa(unittest.TestCase):
@@ -41,6 +41,16 @@ class Defensa(unittest.TestCase):
 
     def ciclo(self):
         return motor.ejecutar(self.externo)["datos"]
+
+    def test_alias_de_raiz_y_control_de_archivo(self):
+        (self.tmp / "alias").mkdir()
+        cfg = replace(self.externo, ruta=self.tmp / "alias" / "..")
+        self.firmar(self.crear())
+        self.assertEqual(cfg.ruta, self.tmp.resolve())
+        self.assertEqual(recibir(cfg, "equipo", self.t), self.crear())
+        with patch.object(Path, "resolve", return_value=self.tmp / "otro.json"):
+            with self.assertRaises(ValueError):
+                recibir(cfg, "equipo", self.t)
 
     def test_politica_y_configuracion(self):
         texto = DEFAULT.read_text("utf-8").replace('"simulacion"', '"evidencia"').replace(
