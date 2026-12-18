@@ -13,6 +13,8 @@ Consulta el [plan de adopción y pendientes](PLAN.md), los [controles](docs/CONT
 
 ## Defensa continua
 
+Para el piloto manual con evidencia real, consulta [Recolección privada y acuse firmado](docs/PILOTO.md). La configuración de cada instalación y sus informes permanecen fuera de Git.
+
 [Guía de supervisión y alcance](docs/DEFENSA.md) · [Ejecuciones en GitHub Actions](https://github.com/Cristrva1/BL_CyberCorp/actions/workflows/defensa.yml) · [Workflow](.github/workflows/defensa.yml)
 
 En la rama principal, GitHub Actions comprueba el kit y ejecuta pruebas defensivas programadas en Linux y Windows. Simula incidentes, pérdida de telemetría y recuperación con métricas ficticias de aplicaciones, identidades, bases de datos, equipos y nube. Cada ejecución publica un resumen y reportes HTML y JSON de práctica. Las mediciones privadas se procesan por separado.
