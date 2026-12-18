@@ -1,0 +1,14 @@
+modo = "simulacion"
+sede = "ensayo"
+datos = "../.local/defensa-ensayo"
+puerto = 8771
+intervalo_segundos = 120
+vigencia_segundos = 900
+max_bytes = 32768
+timeout_segundos = 4
+certificado_min_dias = 14
+respaldo_max_horas = 12
+restauracion_max_dias = 15
+parches_max_dias = 7
+max_denegaciones = 15
+activos = {tienda = "web", cuentas = "iam", copias = "datos"}

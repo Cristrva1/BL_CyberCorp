@@ -1,5 +1,15 @@
 # CyberCorp · aula de defensa
 
+## Defensa continua
+
+[Guía de supervisión y alcance](docs/DEFENSA.md) · [Ejecuciones en GitHub Actions](https://github.com/Cristrva1/BL_CyberCorp/actions/workflows/defensa.yml) · [Workflow](.github/workflows/defensa.yml)
+
+En la rama principal, GitHub Actions comprueba el kit y ejecuta pruebas defensivas programadas en Linux y Windows. Simula incidentes, pérdida de telemetría y recuperación con métricas ficticias de aplicaciones, identidades, bases de datos, equipos y nube. Cada ejecución publica un resumen y reportes HTML y JSON de práctica. Las mediciones privadas se procesan por separado.
+
+Para reproducir los seis ciclos desde la raíz, usa `python -B -m defensa ci .local/mi-ensayo` con una carpeta de salida nueva. Abre el informe `.local/mi-ensayo/aula/incidente/informe.html`. El módulo funciona sin cambiar los expedientes existentes del aula.
+
+## Práctica supervisada
+
 Consola de práctica para que una pareja siga un lead ficticio, tome decisiones ante cambios de privilegios y verifique una corrección de privacidad. El instructor maneja una PC y puede separar cinco expedientes de grupo. [Análisis de los documentos](docs/ANALISIS.md) · [Curso y evaluación](docs/CURSO.md) · [Pruebas y evidencia](docs/TESTING.md) · [Mapa del proyecto](INDEX.md).
 
 ## Iniciar en Windows

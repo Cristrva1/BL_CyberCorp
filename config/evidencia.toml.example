@@ -1,0 +1,17 @@
+# Sustituir la fecha expirada, los alias, los umbrales y el destino en una copia privada.
+modo = "evidencia"
+sede = "sede-ficticia"
+datos = "../.local/evidencia"
+puerto = 8772
+intervalo_segundos = 3600
+vigencia_segundos = 7200
+max_bytes = 65536
+timeout_segundos = 5
+certificado_min_dias = 21
+respaldo_max_horas = 24
+restauracion_max_dias = 30
+parches_max_dias = 14
+max_denegaciones = 25
+activos = {portal = "web", identidad = "iam", registros = "datos", estaciones = "endpoint", plataforma = "nube"}
+clave_env = "CYBERCORP_FIRMA"
+hasta_utc = "2000-01-01T00:00:00Z"

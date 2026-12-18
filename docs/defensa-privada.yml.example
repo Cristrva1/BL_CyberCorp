@@ -1,0 +1,30 @@
+# Plantilla inactiva. Exclusivamente para un repositorio privado y un runner Windows dedicado.
+# Sin checkout del evento, artefactos públicos, texto de evidencias ni claves en el repositorio.
+name: Evaluar controles privados
+on:
+  schedule:
+    - cron: '37 * * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: control-privado
+  cancel-in-progress: false
+jobs:
+  verificar:
+    if: github.event.repository.private == true && github.ref == 'refs/heads/main'
+    environment: defensa-privada
+    runs-on: [self-hosted, Windows, cybercorp-privado]
+    timeout-minutes: 8
+    steps:
+      - name: Validar exportaciones locales firmadas
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($archivo in @($env:CYBERCORP_PYTHON, $env:CYBERCORP_CONFIG)) {
+            if (-not $archivo -or -not (Test-Path -LiteralPath $archivo -PathType Leaf)) { throw 'Falta la instalación privada.' }
+          }
+          if (-not $env:CYBERCORP_ROOT -or -not $env:CYBERCORP_REPORTES) { throw 'Falta configurar la sede.' }
+          Set-Location -LiteralPath $env:CYBERCORP_ROOT
+          $salida = Join-Path $env:CYBERCORP_REPORTES "$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          & $env:CYBERCORP_PYTHON -B -m defensa --config $env:CYBERCORP_CONFIG evaluar --programado --salida $salida
+          exit $LASTEXITCODE
