@@ -52,6 +52,7 @@ jobs:
         run: |
           set -euo pipefail
           python -m defensa ci salida-ci
+          python -m centro ci salida-ci/centro
           echo "Revisión $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
           cat salida-ci/resumen.md >> "$GITHUB_STEP_SUMMARY"
       - name: Conservar solo los informes sintéticos
@@ -62,5 +63,7 @@ jobs:
             salida-ci/resumen.md
             salida-ci/*/*/informe.html
             salida-ci/*/*/informe.json
+            salida-ci/centro/*/simulacion/panel.html
+            salida-ci/centro/*/simulacion/informe.json
           if-no-files-found: error
           retention-days: 7

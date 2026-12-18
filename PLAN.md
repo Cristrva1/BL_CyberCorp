@@ -1,5 +1,43 @@
 # Plan técnico y aceptación
 
+## Programa CyberCorp 3
+
+El [centro de operaciones](docs/CENTRO.md) amplía la práctica sin migrar las bases originales. La primera meta es repetir el ciclo en dos sedes, recuperar el diario y revisar cada caso con una persona independiente. Las etapas posteriores requieren completar el acta, documentar los recursos disponibles y demostrar aislamiento. Los siguientes plazos son objetivos de planificación a partir de la aprobación institucional.
+
+| Programa | Disponible | Próxima entrega y condición de aceptación |
+|---|---|---|
+| P01 Gobierno | Acta, pausas y revisión local | Dirección y White documentan alcance, vigencia, suplencia, presupuesto y firmantes |
+| P02 Infraestructura | Práctica local acotada | Plataforma acredita red dedicada, permisos, ausencia de rutas a producción y reconstrucción |
+| P03 SOC | Panel y cola de casos | Blue concilia señales, duplicados y pérdida de fuente en índice de SIEM aislado |
+| P04 Cinco perfiles | Motor de 16 controles | Responsables aportan exportaciones mínimas firmadas de web, IAM, datos, equipos y nube |
+| P05 CI | Workflow para dos sistemas | Operación acredita ejecuciones por reloj y aviso de omisiones, separando acuses privados |
+| P06 Laboratorios | Tres originales y 33 simulaciones | Verificar cada especialidad en infraestructura autorizada con datos sintéticos e instantáneas |
+| P07 Herramientas | Directorio de recursos | Medir capacidad y licencias antes de instalar SIEM, telemetría y gestión de secretos |
+| P08 Hallazgos | Cola, retest y cierre manual | Vincular titulares autenticados, vencimiento y excepciones al expediente |
+| P09 Continuidad | Respaldo y recuperación SQLite | Aprobar RTO/RPO por servicio y medir recuperación completa en segunda sede |
+| P10 Plataforma | Nueve vistas HTML locales | Pilotar PostgreSQL, autorización por organización, MFA y reversión conservando SQLite |
+| P11 Agentes | 113 perfiles, consejo y consultas locales acotadas | Evaluar exactitud, latencia, sesgo y abstención por especialidad con revisión independiente |
+| P12 Evidencias | Huellas encadenadas e informes | Validar custodia externa, retención y eliminación aprobada por clasificación |
+| P13 Formación | Curso de 12 horas y cinco parejas | Instructor evalúa sesión consentida y contrasta decisiones entre parejas |
+| P14 Entrega | Configuraciones e integración continua | Verificar el mismo artefacto en sedes con distintos límites y recuperar versión previa |
+| P15 Honeycomb | Tres fachadas locales y nueve perfiles propuestos | Antes de alojar, aprobar cuenta y red independientes, contención, desconexión y costes |
+| P16 Validación | 27 reglas y sus casos negativos | Sustituir muestras por evidencia autorizada de QA y mantener procedencia |
+| P17 Mesa | Diez ejercicios entre identidades ficticias | White mide decisiones, falsos positivos y escalamiento en sesiones consentidas |
+| P18 Inteligencia | Agrupación y recurrencias por corte | Contrastar falsas coincidencias y corroborar con señales saneadas e independientes |
+| P19 Conocimiento | Historial consultable y referencias | Diseñar índice por organización, permisos por documento, expiración y recuperación evaluada |
+| P20 Privacidad y costes | Contratos cerrados y presupuesto simulado | Finanzas y privacidad fijan topes reales, alertas de coste, conservación y baja |
+
+### Secuencia de adopción
+
+- Días 1–30. Completar P01, P02 y selección de P07. Registrar capacidad y condiciones de parada en el acta.
+- Días 31–60. Integrar P03–P05 y validar P08 con ejercicios autorizados.
+- Días 61–90. Ensayar P09, P12–P14 y medir las brechas del piloto.
+- Meses 4–6. Evaluar el alojamiento de tres sensores y la cobertura de P06 y P16. Sin autorización o aislamiento demostrado se conserva el modo local.
+- Meses 7–9. Evaluar P10, P11, P17 y P18. La repetición de una señal por sí sola no identifica un actor.
+- Meses 10–12. Revisar P19 y P20 y decidir la ampliación regional con presupuesto y recuperación comprobados.
+
+El detalle de controles, evidencia y referencias por laboratorio se genera en cada informe. Las prácticas de Windows, Linux, nube, multimedia y contenedores evalúan contratos sobre mediciones ficticias. Las credenciales, operaciones financieras, proveedores y servicios representados no se activan.
+
 | Entrega | Resultado y criterio de salida | Estado |
 |---|---|---|
 | E1 · Fuentes | [Análisis trazable](docs/ANALISIS.md), [48 huellas](docs/inventario-original.json) y dos verificadores originales | Comprobada en local |
