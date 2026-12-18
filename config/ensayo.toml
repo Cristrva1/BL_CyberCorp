@@ -1,0 +1,8 @@
+modo = "practica"
+sede = "ensayo"
+puerto = 8766
+datos = "../.local/ensayo"
+espacios = ["norte", "sur"]
+ventana_horas = 8
+max_bytes = 8192
+timeout_segundos = 5

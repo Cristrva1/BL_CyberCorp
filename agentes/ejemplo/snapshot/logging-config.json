@@ -1,0 +1,6 @@
+{
+  "service": "ordenes-ejemplo",
+  "include_request_fields": ["request_id", "customer_email"],
+  "mask_fields": [],
+  "destination": "laboratorio-auditoria"
+}

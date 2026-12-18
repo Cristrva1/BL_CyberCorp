@@ -1,0 +1,5 @@
+# Las referencias SHA-256 y la revisión portátil dependen de los bytes exactos.
+* -text
+*.pdf binary
+*.docx binary
+*.png binary

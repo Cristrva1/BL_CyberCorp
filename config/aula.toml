@@ -1,0 +1,8 @@
+modo = "practica"
+sede = "aula"
+puerto = 8765
+datos = "../.local/aula"
+espacios = ["equipo-01", "equipo-02", "equipo-03", "equipo-04", "equipo-05"]
+ventana_horas = 12
+max_bytes = 16384
+timeout_segundos = 8
