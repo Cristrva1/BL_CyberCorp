@@ -54,3 +54,15 @@ El detalle de controles, evidencia y referencias por laboratorio se genera en ca
 5. Ejecutar el [curso y programa de 90 días](docs/CURSO.md) con responsables, costes y calendario acordados. Volver a medir cada ampliación antes de asignarle cobertura.
 
 No se eligieron equipos físicos, proveedor ni licencias por defecto. Se preserva el [contrato local](PROJECT.md).
+
+## ARTEX
+
+Se incorpora [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) como referencia externa para P08 (hallazgos), P11 (coordinación) y P12 (evidencias). La comparación se limita al seguimiento de decisiones y su respaldo documental.
+
+| Programa | Criterio para la revisión de expedientes |
+|---|---|
+| P08 | El revisor puede seguir un hallazgo desde el alias del activo y el control hasta el corte inicial, el retest y la decisión de cierre. |
+| P11 | El expediente identifica autor, revisor, límites de la tarea y motivo de abstención o escalamiento. |
+| P12 | La referencia a la evidencia conserva origen, versión y huella. El informe público usa datos ficticios y excluye tráfico en bruto, credenciales e identificadores reales. |
+
+Para la revisión de mesa, elige un caso sintético del [centro](docs/CENTRO.md), contrasta sus tres cortes con la [ficha de hallazgo](Material-de-Arranque.md#ficha-de-hallazgo-y-retest) y registra las referencias faltantes como pendientes. El enlace no añade dependencias, conectores ni tareas automáticas.

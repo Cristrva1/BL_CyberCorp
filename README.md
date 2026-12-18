@@ -76,6 +76,10 @@ Usa la [guía de conservación](docs/DATA_RECOVERY.md). La exportación individu
 - **Base incompatible, dañada o de otra sede**. Conserva el archivo y su configuración. Revisa la recuperación en una carpeta nueva. No inicialices sobre datos existentes.
 - **No aparecen respuestas**. Revisa el grupo y las tres rondas. El material impreso de White debe mantenerse separado durante la evaluación.
 
-## Fronteras
+## Fronteras del aula supervisada
 
 Las sesiones, cuentas, CRM, DNS, TLS, nube, avisos y canal de entrega son dobles de práctica. SQLite, los archivos del kit, las comparaciones de perfiles, las copias, la consola y las pruebas sí se ejecutan localmente. Los roles son pedagógicos. Quien tenga acceso a la PC puede leer el material, cambiar de grupo o abrir la base local. No hay autenticación multiusuario, cifrado propio, firma digital, agentes instalados, modelo conectado, SIEM externo ni infraestructura virtual provisionada. Para operar fuera del aula se requiere el [alcance correspondiente](Material-de-Arranque.md) y la [aceptación por etapas](PLAN.md).
+
+## Referencia externa
+
+[ARTEX · BaaRai](https://github.com/BaaRai/ARTEX) documenta cómo relacionar hallazgos, activos y evidencias. El [plan de CyberCorp](PLAN.md#artex) recoge los criterios de revisión aplicables a los expedientes defensivos. Esta referencia es documental. CyberCorp y su CI no descargan ni ejecutan ARTEX.
