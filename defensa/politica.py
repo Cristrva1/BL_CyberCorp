@@ -65,6 +65,11 @@ class Config:
     clave: bytes = field(repr=False)
     hasta: int | None = None
 
+    def __post_init__(self):
+        # Windows puede entregar TEMP con alias 8.3. Fijar la raíz de confianza
+        # una sola vez, incluso si un ensayo sustituye la ruta con replace().
+        object.__setattr__(self, "ruta", self.ruta.resolve())
+
     @property
     def base(self):
         return self.ruta / f"{self.sede}-{self.modo}.sqlite3"
@@ -117,7 +122,7 @@ def unico(pares):
 def recibir(cfg, activo, ahora):
     entrada = cfg.ruta / "entradas"
     archivo = entrada / f"{activo}.json"
-    exigir(archivo.resolve() == archivo and archivo.is_file(), "Fuente ausente o fuera de ruta.")
+    exigir(archivo.is_file() and archivo.resolve(strict=True) == archivo, "Fuente ausente o fuera de ruta.")
     with archivo.open("rb") as f:
         datos = f.read(cfg.limites["max_bytes"] + 1)
     exigir(len(datos) <= cfg.limites["max_bytes"], "Fuente demasiado grande.")
