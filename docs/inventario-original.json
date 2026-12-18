@@ -1,0 +1,247 @@
+{
+  "version": 1,
+  "algorithm": "SHA-256",
+  "count": 48,
+  "files": [
+    {
+      "path": "agentes/claude/.claude/agents/appsec-validacion.md",
+      "bytes": 1146,
+      "sha256": "ced194546f9461046d963287a481ce28078adf9dc549bb61fd5cef41236b34b2"
+    },
+    {
+      "path": "agentes/claude/.claude/agents/datos-privacidad.md",
+      "bytes": 1161,
+      "sha256": "875a82abe42e5e7c768eb516eb2d9c460c398cd7aad0018106337d7529a7c06e"
+    },
+    {
+      "path": "agentes/claude/.claude/agents/deteccion-blue.md",
+      "bytes": 1099,
+      "sha256": "684c5d6fe05f7d204cebb4d6917d56ad1c6d8cab8d3e7e7257936bca990d4540"
+    },
+    {
+      "path": "agentes/claude/.claude/agents/facilitacion-purple.md",
+      "bytes": 1116,
+      "sha256": "d9c60915e7f88d6213829ecfe4006ed8397fbd30b697cdfa971b79e57963e4c3"
+    },
+    {
+      "path": "agentes/claude/.claude/agents/ia-conectores.md",
+      "bytes": 1165,
+      "sha256": "559bc6763bdf7f61970916e8eac2ccd3d889c01255a76aea42b42c9c59dbd2fa"
+    },
+    {
+      "path": "agentes/claude/.claude/agents/identidad-autorizacion.md",
+      "bytes": 1188,
+      "sha256": "14c716594815338743008420bdbdaa29d2e7e64940a29e1cb3dd77027fb06691"
+    },
+    {
+      "path": "agentes/claude/.claude/agents/infra-configuracion.md",
+      "bytes": 1124,
+      "sha256": "442912aa11200220f6c07561a430429b37cc8e8d86783c8889e61d005bfd5f16"
+    },
+    {
+      "path": "agentes/claude/.claude/agents/mapa-superficie.md",
+      "bytes": 1125,
+      "sha256": "aef8a947175de1f1fbc7f65f94ec48af3d8a00d0d2ca099a39e219bf5ec03831"
+    },
+    {
+      "path": "agentes/claude/.claude/agents/remediacion.md",
+      "bytes": 1091,
+      "sha256": "f2540b42988baec30c5401d9feec860137b93a3f4221c86815bd5a5e1d62e3f8"
+    },
+    {
+      "path": "agentes/claude/.claude/agents/suministro-dependencias.md",
+      "bytes": 1119,
+      "sha256": "bb5112301b855fd76b635af9b58c4c44bea8e4127dfced495e6803494ff5016d"
+    },
+    {
+      "path": "agentes/claude/.claude/agents/validacion-independiente.md",
+      "bytes": 1110,
+      "sha256": "03dd394804d0cceb8cf4293bebe6e6823d7021bd5edf641c8affff100775282b"
+    },
+    {
+      "path": "agentes/codex/.codex/agents/appsec-validacion.toml",
+      "bytes": 1150,
+      "sha256": "574b199771a9e77940173e085a2ba252e08cc7f6b2c687fe7c15337cb572450e"
+    },
+    {
+      "path": "agentes/codex/.codex/agents/datos-privacidad.toml",
+      "bytes": 1165,
+      "sha256": "a237e327da04982fa69a33e12d95b08eeb979407540c204618f9935e1b3d501c"
+    },
+    {
+      "path": "agentes/codex/.codex/agents/deteccion-blue.toml",
+      "bytes": 1103,
+      "sha256": "b035a688ce216592fb65df4470bdd9f18f5b7c8ccf6a0ca7503bbfc3580bd99c"
+    },
+    {
+      "path": "agentes/codex/.codex/agents/facilitacion-purple.toml",
+      "bytes": 1120,
+      "sha256": "652cc1e42a2572c5d6bc55c1a08863cf1437a3951b0ae74b9c1dd45d3ae3b995"
+    },
+    {
+      "path": "agentes/codex/.codex/agents/ia-conectores.toml",
+      "bytes": 1169,
+      "sha256": "6dbbae3e87c21bfa29d43e52233b792c0ddb40807f445501adc64dbb920dd713"
+    },
+    {
+      "path": "agentes/codex/.codex/agents/identidad-autorizacion.toml",
+      "bytes": 1192,
+      "sha256": "171fd4c6e05d6179b7539305294b431ca9da4e060993ae6c237c9961673f1425"
+    },
+    {
+      "path": "agentes/codex/.codex/agents/infra-configuracion.toml",
+      "bytes": 1128,
+      "sha256": "f85193532a056e61ffda6882d24598730ea56f08bcafc1af1210392e87797f43"
+    },
+    {
+      "path": "agentes/codex/.codex/agents/mapa-superficie.toml",
+      "bytes": 1129,
+      "sha256": "b440ed40de83f1093843233db7294626c348baf508da839f42cf7e53adec4c86"
+    },
+    {
+      "path": "agentes/codex/.codex/agents/remediacion.toml",
+      "bytes": 1095,
+      "sha256": "beea1d8b5a2307c913eeef4eb2fe173cfde12590af393498ac323e55732e3a9e"
+    },
+    {
+      "path": "agentes/codex/.codex/agents/suministro-dependencias.toml",
+      "bytes": 1123,
+      "sha256": "87e211e9463680e93b3458eddb65607d21fc539e437b10efc19d57cb1b946c71"
+    },
+    {
+      "path": "agentes/codex/.codex/agents/validacion-independiente.toml",
+      "bytes": 1114,
+      "sha256": "26b69429dfc2569b1af4acf8638f3666650489a5fec5138d2ddff9ec300a3e1c"
+    },
+    {
+      "path": "agentes/COORDINADOR.md",
+      "bytes": 2497,
+      "sha256": "7dacea44062454d08f9970da23c26116967c7edb4e986547f6a3e35fe17fe29d"
+    },
+    {
+      "path": "agentes/ejemplo/informe.json",
+      "bytes": 2231,
+      "sha256": "7ae045afc3f59543bfc9a36759d99a41d174b341461e8e3fa17b5a811151034c"
+    },
+    {
+      "path": "agentes/ejemplo/snapshot/gateway-config.json",
+      "bytes": 86,
+      "sha256": "9382d395fbb8caa26e0ebe7b293b52dc921c94c9e9fc0fc08ace73ae910f021a"
+    },
+    {
+      "path": "agentes/ejemplo/snapshot/logging-config.json",
+      "bytes": 160,
+      "sha256": "c2a5ea7e44368f355ae557b5191a2d85d5a6d22b5a5eeeb600fc192b9125b6e5"
+    },
+    {
+      "path": "agentes/ejemplo/snapshot/logging-policy.md",
+      "bytes": 235,
+      "sha256": "ba0a15b1ea3eff0d3679058d7066a8db9c94c6333780e0b7ed987349b77dba51"
+    },
+    {
+      "path": "agentes/LEEME.md",
+      "bytes": 1711,
+      "sha256": "9b25e792b1fbabf07ce3b7713e4b37c5b4d3ffd0c091b890467ce8836f09630f"
+    },
+    {
+      "path": "agentes/Plantilla-de-alcance.md",
+      "bytes": 926,
+      "sha256": "a017bef8ad7b671637b71371457c23383d814202856904e1cc44cc1603a8259e"
+    },
+    {
+      "path": "agentes/validar_revision.py",
+      "bytes": 5475,
+      "sha256": "8ad4f8dc1c666440dd6606835419c13c414d2f0ce1d4afc42164ee8baa161bbc"
+    },
+    {
+      "path": "Directorio-de-recursos.csv",
+      "bytes": 18068,
+      "sha256": "32b13c4cd3b18a8aea58f2827e2069b53024f38a23bee52f3997cc16b92f86b5"
+    },
+    {
+      "path": "Guia-Final-Red-Blue-Purple.md",
+      "bytes": 96483,
+      "sha256": "17763b3cc8ec7596865d8ae7de507acfda4f601e96ebb919feadb1ef7bc77e14"
+    },
+    {
+      "path": "Guia-Final-Red-Blue-Purple.pdf",
+      "bytes": 273854,
+      "sha256": "b5708b980173c9ca31187ce46de5d893e62eef1902f4e13dee119aaab496c798"
+    },
+    {
+      "path": "LEEME.md",
+      "bytes": 1839,
+      "sha256": "e244951b287d4c5b35e3282bef6bbeb810cb60f02d83bcc105c56d94629a0151"
+    },
+    {
+      "path": "Material-de-Arranque.md",
+      "bytes": 3611,
+      "sha256": "17afd3d3d40dfd0fd7ab320413adf9ac4e2747413f4ada40614fab81b0a92978"
+    },
+    {
+      "path": "METODOLOGIA_LOCAL_LLM.docx",
+      "bytes": 80333,
+      "sha256": "a381788eb4fef3ac28d38d38b0f02642db3724604d87819af3b5ed3340a70248"
+    },
+    {
+      "path": "operacion/Adopcion-IA.md",
+      "bytes": 3718,
+      "sha256": "cc137837e0df7bb0818e2e228beccd7ba3c544f7f8c73c18d50bd62689bc430b"
+    },
+    {
+      "path": "operacion/Instrucciones-de-proyecto.md",
+      "bytes": 1102,
+      "sha256": "25be907024a4447f24aafc5541be9d11168eca2f4d4e3326337b3ee2ec7e416e"
+    },
+    {
+      "path": "operacion/laboratorio/eventos.jsonl",
+      "bytes": 1768,
+      "sha256": "1a98f9289ee827b1d9db15e627d59ac961b2d08f8a44966ec3a5c0723d25f08e"
+    },
+    {
+      "path": "operacion/laboratorio/Guion.md",
+      "bytes": 1866,
+      "sha256": "acb058f338a65e53c7b0a097fc692f8445479ddd923bf11d1f27fc01a4ace804"
+    },
+    {
+      "path": "operacion/laboratorio/resultados-esperados.json",
+      "bytes": 147,
+      "sha256": "4bc35ac7f88c8bda6a588ae6a5c520e8ca256f46d36e78fbed3b59f01450dde6"
+    },
+    {
+      "path": "operacion/laboratorio/tickets.jsonl",
+      "bytes": 167,
+      "sha256": "75cd98f3a9b46c45546be2cd0f4dc989976e91d300ee2444ad108e15257ea579"
+    },
+    {
+      "path": "operacion/laboratorio/verificar_ejercicio.py",
+      "bytes": 2870,
+      "sha256": "d91d4cebdb5ea4e9c1e2705901a1ccae442862548925395c95518310d54111b2"
+    },
+    {
+      "path": "operacion/LEEME.md",
+      "bytes": 1133,
+      "sha256": "7e3f8d978d32982f2d05d59f6b3bd61a561e96e1cb7c0083851069efca33227d"
+    },
+    {
+      "path": "operacion/Plantillas.md",
+      "bytes": 2987,
+      "sha256": "9e3756005a3eca3549b5bcaba73b35b2f3799c3be50f0f64cafe80dc6ed3a972"
+    },
+    {
+      "path": "operacion/Prompts.md",
+      "bytes": 4350,
+      "sha256": "2a9d6745eeb0bf2ce411f17028b717062acedb75b12312f2f2e8df89d018e0c3"
+    },
+    {
+      "path": "operacion/skills/ejercicio-purple/SKILL.md",
+      "bytes": 732,
+      "sha256": "a985e83c641241af14a60a6b71a110d689658de7b4fe90d9650f43e0b90976bf"
+    },
+    {
+      "path": "operacion/skills/triage-evidencia/SKILL.md",
+      "bytes": 811,
+      "sha256": "12755cf03d31282974238f26f10e5ac6806e4c387fd33e8138968483abc24a46"
+    }
+  ]
+}

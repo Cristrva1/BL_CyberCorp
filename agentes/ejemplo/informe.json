@@ -1,0 +1,73 @@
+{
+  "revision": "ejemplo-configuracion-v1",
+  "allowed_paths": [
+    "logging-policy.md",
+    "logging-config.json",
+    "gateway-config.json"
+  ],
+  "unidades": [
+    {
+      "id": "U-01",
+      "perfil": "datos-privacidad",
+      "estado": "revisada",
+      "motivo": "Comparación de política y configuración ficticias."
+    },
+    {
+      "id": "U-02",
+      "perfil": "infra-configuracion",
+      "estado": "pendiente",
+      "motivo": "Falta la política efectiva heredada en el ambiente."
+    },
+    {
+      "id": "U-03",
+      "perfil": "suministro-dependencias",
+      "estado": "excluida",
+      "motivo": "El ejercicio se limita a documentos de configuración."
+    }
+  ],
+  "hallazgos": [
+    {
+      "id": "H-01",
+      "unidad": "U-01",
+      "titulo": "Campo de correo omitido de la máscara declarada",
+      "estado": "confirmado_fuente",
+      "autor": "datos-privacidad",
+      "revisor": "validacion-independiente",
+      "severidad": "media",
+      "motivo": "El requisito exige máscara en cada registro. La configuración incluye el campo y deja la lista de máscaras vacía. La observación se limita a la configuración ficticia.",
+      "referencias": [
+        {
+          "path": "logging-policy.md",
+          "line_start": 3,
+          "line_end": 3
+        },
+        {
+          "path": "logging-config.json",
+          "line_start": 3,
+          "line_end": 4
+        }
+      ],
+      "correccion": "Incluye customer_email en mask_fields y comprueba que el registro de prueba preserve request_id y muestre el correo de ejemplo enmascarado.",
+      "propietario": "Dueño ficticio de observabilidad"
+    },
+    {
+      "id": "H-02",
+      "unidad": "U-02",
+      "titulo": "Límite de solicitudes pendiente de verificar",
+      "estado": "pendiente",
+      "autor": "infra-configuracion",
+      "revisor": "validacion-independiente",
+      "severidad": null,
+      "motivo": "La configuración declara una regla heredada. Falta el valor efectivo del ambiente.",
+      "referencias": [
+        {
+          "path": "gateway-config.json",
+          "line_start": 3,
+          "line_end": 3
+        }
+      ],
+      "correccion": null,
+      "propietario": "Dueño ficticio de plataforma"
+    }
+  ]
+}

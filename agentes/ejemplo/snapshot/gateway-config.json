@@ -1,0 +1,4 @@
+{
+  "service": "ordenes-ejemplo",
+  "rate_limit_policy": "inherit_from_environment"
+}

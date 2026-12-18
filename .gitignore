@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db
+*.log
+.env*
+.venv/
+.local/
+.taste-skill/
+tmp/
+*.bak
+*.key
+*.pem
