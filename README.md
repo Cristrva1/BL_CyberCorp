@@ -15,11 +15,14 @@
 
 | Quiero… | Herramienta | Resultado |
 |---|---|---|
+| Consultar fuentes autorizadas en modo lectura | [Observación privada](docs/OBSERVACION.md) | 11 fuentes previstas, 20 controles, diario independiente y exportación local |
+| Probar aislamiento y recuperación en Docker | [Laboratorios ejecutables](docs/OBSERVACION.md#laboratorios-ejecutables) | 35 comprobaciones con HTTP, SQLite, Redis y PostgreSQL en contenedores desechables |
 | Seguir un incidente hasta su revisión | [Centro de operaciones](docs/CENTRO.md) | Panel HTML con nueve vistas, expedientes y evidencia JSON |
 | Practicar en equipo con un instructor | [Aula supervisada](#aula-supervisada) | Tres laboratorios locales y cinco espacios de trabajo |
 | Evaluar web, identidad, datos, equipos y nube | [Defensa continua](docs/DEFENSA.md) | 16 controles sobre métricas sintéticas o exportaciones autorizadas |
 | Comparar señales entre sensores | [Honeycomb](docs/HONEYCOMB.md) | Agregados por hora, salud de los sensores y [tendencias](docs/TENDENCIAS.md) |
 | Revisar decisiones por función | [Equipo](docs/EQUIPO.md) y [consejo](docs/CONSEJO.md) | 113 perfiles virtuales con responsables, supervisores y límites |
+| Planificar evaluación ofensiva autorizada (Red) | [CyberCorp Red](docs/red/README.md) | Plan por fases (0–6), 15 módulos con contrato y Fases 1–3 de práctica en loopback (núcleo mediado, adaptadores web/API/ataque y laboratorio sintético) |
 
 ## Inicio rápido
 
@@ -267,7 +270,7 @@ El HTML y el JSON permiten revisar un resultado. Para recuperar el historial nec
 
 ## Fronteras del aula supervisada
 
-Las sesiones, cuentas, CRM, DNS, TLS, nube, avisos y canal de entrega son dobles de práctica. SQLite, los archivos del kit, las comparaciones de perfiles, las copias, la consola y las pruebas sí se ejecutan localmente. Los roles son pedagógicos. Quien tenga acceso a la PC puede leer el material, cambiar de grupo o abrir la base local. No hay autenticación multiusuario, cifrado propio, firma digital, agentes instalados, modelo conectado, SIEM externo ni infraestructura virtual provisionada. Para operar fuera del aula se requiere el [alcance correspondiente](Material-de-Arranque.md) y la [aceptación por etapas](PLAN.md).
+Las sesiones, cuentas, CRM, DNS, TLS, nube, avisos y canal de entrega son dobles de práctica. SQLite, los archivos del kit, las comparaciones de perfiles, las copias, la consola y las pruebas sí se ejecutan localmente. Los roles son pedagógicos. Quien tenga acceso a la PC puede leer el material, cambiar de grupo o abrir la base local. No hay autenticación multiusuario, cifrado propio, firma digital, agentes instalados, modelo conectado, SIEM externo ni infraestructura virtual provisionada. Para operar fuera del aula se requiere el [alcance correspondiente](Material-de-Arranque.md) y la [aceptación por etapas](PLAN.md). La capa [CyberCorp Red](docs/red/README.md) se mantiene separada en `red/` con su propia configuración y no forma parte del contrato del aula ni de su CI pública.
 
 ## Referencia externa
 

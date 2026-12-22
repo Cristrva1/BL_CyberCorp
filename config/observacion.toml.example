@@ -1,0 +1,28 @@
+modo = "evidencia"
+sede = "observatorio"
+datos = "datos"
+puerto = 8772
+intervalo_segundos = 300
+vigencia_segundos = 600
+max_bytes = 1048576
+timeout_segundos = 5
+certificado_min_dias = 21
+respaldo_max_horas = 24
+restauracion_max_dias = 30
+parches_max_dias = 14
+max_denegaciones = 25
+clave_env = "CYBERCORP_OBSERVACION"
+hasta_utc = "2000-01-01T00:00:00Z"
+
+[activos]
+equipo = "endpoint"
+cuentas = "cuentas_locales"
+motor = "motor_local"
+diario = "diario"
+aplicacion = "integracion"
+dependencias = "nube"
+alojamiento = "plataforma"
+vps = "plataforma"
+proyectos = "plataforma"
+estadisticas = "postgres"
+bitacora = "telemetria"

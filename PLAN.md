@@ -1,6 +1,12 @@
 # Plan técnico y aceptación
 
+## Programa CyberCorp Red
+
+La [capa Red](docs/red/README.md) queda estructurada en fases 0–6 para evaluación ofensiva autorizada y genérica (apps, SaaS, IP, cloud, identidad, código, datos, IA y agentes). La Fase 0 deja plan, arquitectura, catálogo de 15 módulos, guardián de alcance, bitácora y pruebas sin ejecutar ataques. La Fase 1 añade el Motor mediado, evidencia e informes verificables, dos adaptadores de práctica y un laboratorio sintético en loopback. Las Fases 2 y 3 amplían la práctica en loopback con adaptadores de reconocimiento, web, API y ataque (validación, retest y limpieza), todavía sin red externa ni activos reales. Ver [plan Red](docs/red/PLAN.md).
+
 ## Programa CyberCorp 3
+
+La [etapa de observación y laboratorios](docs/OBSERVACION.md) añade un corte privado independiente para P03 y P04, y cinco prácticas ejecutables para P06 y P09. La aceptación en infraestructura de destino sigue abierta hasta verificar las fuentes de cada sede y la recuperación en otra infraestructura. Los resultados de práctica se conservan por separado.
 
 El [centro de operaciones](docs/CENTRO.md) amplía la práctica sin migrar las bases originales. La primera meta es repetir el ciclo en dos sedes, recuperar el diario y revisar cada caso con una persona independiente. Las etapas posteriores requieren completar el acta, documentar los recursos disponibles y demostrar aislamiento. Los siguientes plazos son objetivos de planificación a partir de la aprobación institucional.
 

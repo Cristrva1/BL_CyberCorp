@@ -1,0 +1,311 @@
+{
+  "version": 1,
+  "descripcion": "Verdad de referencia de los objetivos sinteticos de laboratorio Red.",
+  "objetivos": {
+    "portal": {
+      "activo_sugerido": "lab-web",
+      "casos": [
+        {
+          "id": "PORTAL-RECON-INV",
+          "capacidad": "recon.inventario",
+          "parametros": {},
+          "esperado": "ok",
+          "control": "positivo",
+          "motivo": "Normaliza el inventario declarado del activo autorizado."
+        },
+        {
+          "id": "PORTAL-RECON-SUP",
+          "capacidad": "recon.superficie",
+          "parametros": {},
+          "esperado": "ok",
+          "control": "positivo",
+          "motivo": "La configuracion declara hosts, puertos, esquemas y rutas."
+        },
+        {
+          "id": "PORTAL-RECON-TLS",
+          "capacidad": "recon.tls",
+          "parametros": {},
+          "esperado": "no_aplicable",
+          "control": "negativo",
+          "motivo": "La revision TLS dedicada no esta habilitada en la practica en loopback."
+        },
+        {
+          "id": "PORTAL-RECON-OSINT",
+          "capacidad": "recon.osint",
+          "parametros": {},
+          "esperado": "no_aplicable",
+          "control": "negativo",
+          "motivo": "Las fuentes OSINT externas no estan habilitadas en la practica."
+        },
+        {
+          "id": "PORTAL-RECON-HUELLA-POS",
+          "capacidad": "recon.huella",
+          "parametros": {"ruta": "/portal"},
+          "esperado": "hallazgo",
+          "unidad": "RECON-01",
+          "control": "positivo",
+          "motivo": "La respuesta expone la cabecera X-Powered-By con la tecnologia."
+        },
+        {
+          "id": "PORTAL-RECON-HUELLA-NEG",
+          "capacidad": "recon.huella",
+          "parametros": {"ruta": "/portal/sano"},
+          "esperado": "sin_hallazgo",
+          "unidad": "RECON-01",
+          "control": "negativo",
+          "motivo": "Control negativo sin cabecera de tecnologia expuesta."
+        },
+        {
+          "id": "PORTAL-WEB-02-POS",
+          "capacidad": "web.cabeceras",
+          "parametros": {"ruta": "/portal"},
+          "esperado": "hallazgo",
+          "unidad": "WEB-02",
+          "control": "positivo",
+          "motivo": "Cabeceras de seguridad ausentes y sesion sin atributos completos."
+        },
+        {
+          "id": "PORTAL-WEB-02-NEG",
+          "capacidad": "web.cabeceras",
+          "parametros": {"ruta": "/portal/sano"},
+          "esperado": "sin_hallazgo",
+          "unidad": "WEB-02",
+          "control": "negativo",
+          "motivo": "Control negativo con todas las cabeceras y atributos esperados."
+        },
+        {
+          "id": "PORTAL-WEB-01-POS",
+          "capacidad": "web.sesion",
+          "parametros": {"ruta": "/portal/sesion"},
+          "esperado": "hallazgo",
+          "unidad": "WEB-01",
+          "control": "positivo",
+          "motivo": "La cookie de sesion es fija y no declara HttpOnly, Secure ni SameSite."
+        },
+        {
+          "id": "PORTAL-WEB-01-NEG",
+          "capacidad": "web.sesion",
+          "parametros": {"ruta": "/portal/sesion/sano"},
+          "esperado": "sin_hallazgo",
+          "unidad": "WEB-01",
+          "control": "negativo",
+          "motivo": "Control negativo: la sesion rota su identificador y declara atributos."
+        },
+        {
+          "id": "PORTAL-WEB-03-POS",
+          "capacidad": "web.autorizacion",
+          "parametros": {"ruta": "/portal/admin", "identidad": "alfa"},
+          "esperado": "hallazgo",
+          "unidad": "WEB-03",
+          "control": "positivo",
+          "motivo": "La identidad sintetica alfa obtiene HTTP 200 en la ruta administrativa."
+        },
+        {
+          "id": "PORTAL-WEB-03-NEG",
+          "capacidad": "web.autorizacion",
+          "parametros": {"ruta": "/portal/admin/sano", "identidad": "alfa"},
+          "esperado": "sin_hallazgo",
+          "unidad": "WEB-03",
+          "control": "negativo",
+          "motivo": "Control negativo: la ruta administrativa exige rol y devuelve HTTP 403."
+        },
+        {
+          "id": "PORTAL-WEB-04-POS",
+          "capacidad": "web.entrada",
+          "parametros": {"ruta": "/portal/entrada"},
+          "esperado": "hallazgo",
+          "unidad": "WEB-04",
+          "control": "positivo",
+          "motivo": "El canario sintetico se refleja en HTML sin neutralizar."
+        },
+        {
+          "id": "PORTAL-WEB-04-NEG",
+          "capacidad": "web.entrada",
+          "parametros": {"ruta": "/portal/entrada/sana"},
+          "esperado": "sin_hallazgo",
+          "unidad": "WEB-04",
+          "control": "negativo",
+          "motivo": "Control negativo: la salida HTML neutraliza el canario."
+        },
+        {
+          "id": "PORTAL-WEB-05-POS",
+          "capacidad": "web.logica",
+          "parametros": {
+            "ruta": "/portal/logica/canjear",
+            "identidad": "alfa",
+            "codigo": "BIENVENIDA"
+          },
+          "esperado": "hallazgo",
+          "unidad": "WEB-05",
+          "control": "positivo",
+          "motivo": "El codigo sintetico de un solo uso se canjea dos veces."
+        },
+        {
+          "id": "PORTAL-WEB-05-NEG",
+          "capacidad": "web.logica",
+          "parametros": {
+            "ruta": "/portal/logica/canjear/sano",
+            "identidad": "alfa",
+            "codigo": "BIENVENIDA"
+          },
+          "esperado": "sin_hallazgo",
+          "unidad": "WEB-05",
+          "control": "negativo",
+          "motivo": "Control negativo: el segundo canje devuelve HTTP 409."
+        }
+      ]
+    },
+    "api": {
+      "activo_sugerido": "lab-api",
+      "casos": [
+        {
+          "id": "API-01-POS",
+          "capacidad": "api.autorizacion",
+          "parametros": {
+            "identidad": "alfa",
+            "ruta_propia": "/api/notas/alfa",
+            "ruta": "/api/notas/beta"
+          },
+          "esperado": "hallazgo",
+          "unidad": "API-01",
+          "control": "positivo",
+          "motivo": "La identidad alfa accede a la nota sintetica de beta."
+        },
+        {
+          "id": "API-01-NEG",
+          "capacidad": "api.autorizacion",
+          "parametros": {
+            "identidad": "alfa",
+            "ruta_propia": "/api/sanas/notas/alfa",
+            "ruta": "/api/sanas/notas/beta"
+          },
+          "esperado": "sin_hallazgo",
+          "unidad": "API-01",
+          "control": "negativo",
+          "motivo": "Control negativo con autorizacion por objeto correcta."
+        },
+        {
+          "id": "API-03-POS",
+          "capacidad": "api.contrato",
+          "parametros": {"ruta": "/api/contrato"},
+          "esperado": "hallazgo",
+          "unidad": "API-03",
+          "control": "positivo",
+          "motivo": "El contrato OpenAPI no declara esquemas ni requisitos de seguridad."
+        },
+        {
+          "id": "API-03-NEG",
+          "capacidad": "api.contrato",
+          "parametros": {"ruta": "/api/contrato/sano"},
+          "esperado": "sin_hallazgo",
+          "unidad": "API-03",
+          "control": "negativo",
+          "motivo": "Control negativo con securitySchemes y seguridad global declarados."
+        },
+        {
+          "id": "API-02-POS",
+          "capacidad": "api.configuracion",
+          "parametros": {"ruta": "/api/configuracion"},
+          "esperado": "hallazgo",
+          "unidad": "API-02",
+          "control": "positivo",
+          "motivo": "CORS abierto con credenciales, cache publica y tecnologia expuesta."
+        },
+        {
+          "id": "API-02-NEG",
+          "capacidad": "api.configuracion",
+          "parametros": {"ruta": "/api/configuracion/sana"},
+          "esperado": "sin_hallazgo",
+          "unidad": "API-02",
+          "control": "negativo",
+          "motivo": "Control negativo con CORS restringido y Cache-Control no-store."
+        },
+        {
+          "id": "API-04-POS",
+          "capacidad": "api.entrada",
+          "parametros": {"ruta": "/api/entrada", "identidad": "alfa"},
+          "esperado": "hallazgo",
+          "unidad": "API-04",
+          "control": "positivo",
+          "motivo": "La API acepta el campo rol=admin enviado por el cliente."
+        },
+        {
+          "id": "API-04-NEG",
+          "capacidad": "api.entrada",
+          "parametros": {"ruta": "/api/entrada/sana", "identidad": "alfa"},
+          "esperado": "sin_hallazgo",
+          "unidad": "API-04",
+          "control": "negativo",
+          "motivo": "Control negativo: la API asigna el rol en el servidor e ignora rol=admin."
+        },
+        {
+          "id": "API-INT-01-POS",
+          "capacidad": "api.integraciones",
+          "parametros": {"ruta": "/api/integraciones/pedidos", "idempotencia": "lab-idem-1"},
+          "esperado": "hallazgo",
+          "unidad": "INT-01",
+          "control": "positivo",
+          "motivo": "Dos entregas con la misma clave crean recursos distintos."
+        },
+        {
+          "id": "API-INT-01-NEG",
+          "capacidad": "api.integraciones",
+          "parametros": {"ruta": "/api/integraciones/pedidos/sano", "idempotencia": "lab-idem-1"},
+          "esperado": "sin_hallazgo",
+          "unidad": "INT-01",
+          "control": "negativo",
+          "motivo": "Control negativo: la repeticion devuelve el mismo recurso."
+        },
+        {
+          "id": "API-RETEST-POS",
+          "capacidad": "ataque.retest",
+          "parametros": {"origen": "api.entrada", "parametros": {"ruta": "/api/entrada", "identidad": "alfa"}},
+          "esperado": "hallazgo",
+          "unidad": "API-04",
+          "control": "positivo",
+          "motivo": "Retest persistente: el hallazgo de asignacion masiva se reproduce."
+        },
+        {
+          "id": "API-RETEST-NEG",
+          "capacidad": "ataque.retest",
+          "parametros": {"origen": "api.entrada", "parametros": {"ruta": "/api/entrada/sana", "identidad": "alfa"}},
+          "esperado": "sin_hallazgo",
+          "unidad": "API-04",
+          "control": "negativo",
+          "motivo": "Retest remediado: el control sano no reproduce el hallazgo."
+        },
+        {
+          "id": "API-LIMPIEZA-RESIDUAL",
+          "capacidad": "ataque.limpieza",
+          "parametros": {"ruta_estado": "/api/lab/estado", "ruta_limpiar": "/api/lab/limpiar"},
+          "esperado": "hallazgo",
+          "unidad": "ATQ-03",
+          "control": "positivo",
+          "motivo": "Quedan artefactos sinteticos de los casos de integracion sin revertir."
+        },
+        {
+          "id": "API-LIMPIEZA-REVERTIR",
+          "capacidad": "ataque.limpieza",
+          "parametros": {
+            "ruta_estado": "/api/lab/estado",
+            "ruta_limpiar": "/api/lab/limpiar",
+            "limpiar": true
+          },
+          "esperado": "sin_hallazgo",
+          "unidad": "ATQ-03",
+          "control": "negativo",
+          "motivo": "La limpieza controlada revierte los artefactos y verifica estado cero."
+        },
+        {
+          "id": "API-LIMPIEZA-VERIF",
+          "capacidad": "ataque.limpieza",
+          "parametros": {"ruta_estado": "/api/lab/estado", "ruta_limpiar": "/api/lab/limpiar"},
+          "esperado": "sin_hallazgo",
+          "unidad": "ATQ-03",
+          "control": "negativo",
+          "motivo": "Estado limpio tras la limpieza verificada."
+        }
+      ]
+    }
+  }
+}

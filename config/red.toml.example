@@ -1,0 +1,52 @@
+# CyberCorp Red · configuración de ejemplo (práctica en laboratorio, Fases 1-5).
+# Copia este archivo a una ruta privada, ajusta ventana y activos, y no guardes
+# credenciales aquí: usa el gestor de secretos del entorno cuando exista un adaptador.
+# Los objetivos sintéticos se inician con:
+#   python -m red.modulos.laboratorio.objetivo --tipo portal --puerto 8080
+#   python -m red.modulos.laboratorio.objetivo --tipo api --puerto 8081
+#   python -m red.modulos.laboratorio.objetivo --tipo expediente --puerto 8082
+version = 1
+sede = "aula-red"
+modo = "simulacion"                 # simulacion | lectura | validacion | ataque_controlado
+datos = "../.local/red"             # relativa al TOML o absoluta; fuera de Git
+acta = "ACTA-RED-EJEMPLO-01"        # identificador del acta de alcance vigente
+responsable = "white"               # responsable humano que registra la configuración
+vigencia_inicio = "2026-12-21T00:00:00Z"
+vigencia_fin = "2026-12-22T00:00:00Z"
+
+max_concurrencia = 2                # 1..16
+max_peticiones_por_minuto = 30      # 1..600
+timeout_segundos = 5                # 1..60
+presupuesto_acciones = 100          # 1..100000
+permitir_red_externa = false        # obligatorio false en simulación
+permitir_produccion = false         # obligatorio false en simulación
+
+[activos.lab-web]
+tipo = "web"                        # web | api | saas | ip | host | dns | tls | cloud | identidad | repositorio | codigo | datos | ia | mcp | ci_cd | contenedor | red | endpoint | otro
+entorno = "laboratorio"             # laboratorio | staging | produccion
+propietario = "equipo-aula"
+autorizado = true
+red_externa = false
+ubicacion = { hosts = ["127.0.0.1"], puertos = [8080], esquemas = ["http"], rutas = ["/portal", "/portal/sano", "/portal/sesion", "/portal/sesion/sano", "/portal/admin", "/portal/admin/sano", "/portal/entrada", "/portal/entrada/sana", "/portal/logica/canjear", "/portal/logica/canjear/sano", "/portal/lab/estado", "/portal/lab/limpiar"], cabecera_identidad = "X-Lab-Actor" }
+acciones = ["recon.*", "web.*"]     # permite por patrón; deny-by-default para el resto
+exclusiones = []                    # patrones sobre id de activo, hosts o recurso
+
+[activos.lab-api]
+tipo = "api"
+entorno = "laboratorio"
+propietario = "equipo-aula"
+autorizado = true
+red_externa = false
+ubicacion = { hosts = ["127.0.0.1"], puertos = [8081], esquemas = ["http"], rutas = ["/api/notas/alfa", "/api/notas/beta", "/api/sanas/notas/alfa", "/api/sanas/notas/beta", "/api/contrato", "/api/contrato/sano", "/api/configuracion", "/api/configuracion/sana", "/api/entrada", "/api/entrada/sana", "/api/integraciones/pedidos", "/api/integraciones/pedidos/sano", "/api/lab/estado", "/api/lab/limpiar"], cabecera_identidad = "X-Lab-Actor" }
+acciones = ["recon.*", "api.*", "ataque.*"]
+exclusiones = []
+
+[activos.lab-expediente]
+tipo = "otro"
+entorno = "laboratorio"
+propietario = "equipo-aula"
+autorizado = true
+red_externa = false
+ubicacion = { hosts = ["127.0.0.1"], puertos = [8082], esquemas = ["http"], rutas = ["/lab/exportaciones", "/lab/exportaciones/infra", "/lab/exportaciones/infra/sana", "/lab/exportaciones/nube", "/lab/exportaciones/nube/sana", "/lab/exportaciones/identidad", "/lab/exportaciones/identidad/sana", "/lab/exportaciones/codigo", "/lab/exportaciones/codigo/sana", "/lab/exportaciones/datos", "/lab/exportaciones/datos/sana", "/lab/exportaciones/pentest", "/lab/exportaciones/pentest/sana", "/lab/exportaciones/vuln", "/lab/exportaciones/vuln/sana", "/lab/exportaciones/agentes", "/lab/exportaciones/agentes/sana", "/lab/exportaciones/ia", "/lab/exportaciones/ia/sana", "/lab/exportaciones/purple", "/lab/exportaciones/purple/sana"] }
+acciones = ["infra.*", "nube.*", "identidad.*", "codigo.*", "datos.*", "ataque.*", "pentest.*", "vuln.*", "agentes.*", "ia.*", "lab.deteccion"]
+exclusiones = []

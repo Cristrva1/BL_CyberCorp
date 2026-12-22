@@ -127,9 +127,11 @@ def fuente(cfg, activo, ahora, escenario, anterior):
             exigir(obj["utc"] > marca or (obj["utc"] == marca and digest == huella),
                    "Retroceso o conflicto de fuente.")
         filas = evaluar(cfg, obj)
-        valida = True
+        valida = any(fila["estado"] != "sin_datos" for fila in filas)
         marca, huella = obj["utc"], digest
         motivo = "parcial" if any(x["estado"] == "sin_datos" for x in filas) else "vigente"
+        if not valida:
+            motivo = "sin señal"
     except (OSError, ValueError, RecursionError, OverflowError):
         # No conservar valores crudos, rutas, ni mensajes derivados de los archivos de entrada.
         motivo = "sin señal" if escenario == "silencio" else "ausente, vencida o rechazada"

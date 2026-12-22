@@ -120,17 +120,26 @@ def recolectar(cfg, con):
 
 
 def ciclo(cfg, con, lectores):
+    registro, digest = registrar(cfg, lambda alias, perfil: (lectores[perfil](con), motor.reloj()))
+    sello = hmac.digest(cfg.clave, ("acuse-v1|" + digest).encode(), "sha256").hex()
+    return f"v1|{con['destino']['id']}|{con['sha']}|{registro['utc']}|{sello}"
+
+
+def registrar(cfg, leer):
+    """Ejecutar bajo el bloqueo del colector. La fuente conserva su hora original."""
     with motor.transaccion(cfg, True) as db:
         exigir(not motor.pausado(db), "Pausa.")
         turno = motor.reloj() // cfg.limites["intervalo_segundos"]
         exigir(not db.execute("SELECT 1 FROM diario WHERE turno=?", (turno,)).fetchone(), "Corte ya registrado.")
         for alias, perfil in cfg.activos.items():
             try:
-                datos = lectores[perfil](con)
+                datos, marca = leer(alias, perfil)
+                exigir(type(marca) is int and 0 <= motor.reloj()-marca <= cfg.limites["vigencia_segundos"],
+                       "Marca de lectura incorrecta.")
                 evaluar(cfg, {"perfil": perfil, "metricas": datos})
             except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError):
-                datos = {}  # Invalidar una señal anterior incluso si aún no vencía.
-            publicar(cfg, alias, datos, motor.reloj())
+                datos, marca = {}, motor.reloj()  # Invalidar incluso si la señal anterior aún no vencía.
+            publicar(cfg, alias, datos, marca)
     registro = motor.ejecutar(cfg, programado=True)
     exigir(registro is not None, "Turno duplicado.")
     info = motor.informe(cfg)
@@ -140,8 +149,7 @@ def ciclo(cfg, con, lectores):
     exportar(info, destino)
     digest = verificar(destino / "informe.json")
     exigir(digest == info["sha256"], "Informe diferente.")
-    sello = hmac.digest(cfg.clave, ("acuse-v1|" + digest).encode(), "sha256").hex()
-    return f"v1|{con['destino']['id']}|{con['sha']}|{registro['utc']}|{sello}"
+    return registro, digest
 
 
 def politica(d, clave):

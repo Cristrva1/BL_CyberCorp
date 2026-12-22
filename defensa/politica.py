@@ -49,6 +49,35 @@ REGLAS = {
         "avisos_criticos_abiertos": ("DEP-01", "alta", "=", 0, "Revisar avisos ya emitidos para la versión inventariada."),
     }
 }
+# Solo evidencia. Los cinco perfiles originales mantienen sus reglas y simulaciones.
+LECTURA = {
+    "motor_local": {
+        "motor_responde": ("SRV-01", "alta", "=", True, "Verificar el servicio local sin iniciarlo."),
+        "contenedores_no_saludables": ("SRV-02", "media", "=", 0, "Revisar las sondas de salud de los contenedores en ejecución."),
+        "sin_sonda": ("SRV-03", "media", "=", 0, "Confirmar qué cargas requieren sonda y documentar excepciones."),
+    },
+    "integracion": {
+        "ultimo_push_correcto": ("APP-01", "alta", "=", True, "Revisar el último resultado de integración de la rama autorizada."),
+    },
+    "diario": {
+        "integridad_sqlite": ("BD-01", "alta", "=", True, "Preservar el original y comprobar una copia aislada."),
+        "cadena_valida": ("BD-02", "alta", "=", True, "Contrastar secuencia y huellas con la custodia independiente."),
+    },
+    "cuentas_locales": {
+        "activas_caducadas": ("ID-01", "alta", "=", 0, "Revisar cuentas habilitadas cuya vigencia ya terminó."),
+        "invitado_habilitado": ("ID-02", "media", "=", False, "Revisar la autorización de la cuenta local de invitado."),
+    },
+    "plataforma": {
+        "inventario_recibido": ("PLT-01", "media", "=", True, "Revisar acceso de lectura al inventario del proveedor."),
+    },
+    "postgres": {
+        "consulta_confirmada": ("PG-01", "alta", "=", True, "Validar acceso de lectura a estadísticas de PostgreSQL."),
+    },
+    "telemetria": {
+        "consulta_logs": ("LOG-01", "media", "=", True, "Validar acceso al servicio de registros."),
+        "ventana_con_eventos": ("LOG-02", "media", "=", True, "Contrastar la ventana vacía con actividad prevista y retención. No inferir caída."),
+    },
+}
 SIMULADOS = {"web": {"certificado_dias": 3, "denegaciones_hora": 1000001},
              "iam": {"altas_sin_aprobacion": 1}, "datos": {"respaldo_horas": 721},
              "endpoint": {"equipos_sin_senal": 2}, "nube": {"auditoria_activa": False}}
@@ -94,7 +123,8 @@ def cargar(path=DEFAULT):
     exigir(isinstance(activos, dict) and 1 <= len(activos) <= 64, "Inventario inválido.")
     for key in [raw["sede"], *activos]:
         exigir(isinstance(key, str) and ALIAS.fullmatch(key), "Usa alias locales de hasta 32 caracteres.")
-    exigir(all(isinstance(t, str) and t in REGLAS for t in activos.values()), "Perfil desconocido.")
+    perfiles = REGLAS | LECTURA if modo == "evidencia" else REGLAS
+    exigir(all(isinstance(t, str) and t in perfiles for t in activos.values()), "Perfil desconocido.")
     destino = raw["datos"]
     exigir(isinstance(destino, str) and destino.strip() and not destino.startswith(("//", "\\\\")),
            "Se requiere una ruta local.")
@@ -152,7 +182,7 @@ def simular(cfg, activo, ahora, escenario):
 
 def evaluar(cfg, obj):
     resultados = []
-    reglas = REGLAS[obj["perfil"]]
+    reglas = (REGLAS | LECTURA if cfg.modo == "evidencia" else REGLAS)[obj["perfil"]]
     valores = obj["metricas"]
     exigir(type(valores) is dict and valores.keys() <= reglas.keys(), "Métricas desconocidas.")
     for campo, (codigo, prioridad, op, meta, consejo) in reglas.items():

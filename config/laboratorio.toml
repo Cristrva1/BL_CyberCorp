@@ -1,0 +1,6 @@
+# Sustituir en una copia privada si cambia el motor o el presupuesto.
+contexto = "desktop-linux"
+timeout_segundos = 60
+memoria_mib = 384
+cpu = 1
+procesos = 64
