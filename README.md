@@ -11,7 +11,7 @@
 
 ¿Qué ocurre con una alerta si el sensor deja de responder? En la primera práctica de **Binarias Labs** seguirás un caso desde su detección hasta la revisión humana. Aprenderás a distinguir una recuperación comprobada de un periodo sin evidencia. Puedes hacerlo en una sola PC, con datos ficticios y sin instalar servicios.
 
-[Inicio rápido](#inicio-rápido) · [Componentes](#cómo-se-conectan-los-componentes) · [Agentes](#agentes-y-modelo-local) · [Honeycomb](#honeycomb) · [Defensa continua](#defensa-continua) · [Aula](#aula-supervisada) · [Recuperación](#respaldo-y-recuperación) · [Plan](PLAN.md)
+[Inicio rápido](#inicio-rápido) · [Componentes](#cómo-se-conectan-los-componentes) · [Agentes](#agentes-y-modelo-local) · [Honeycomb](#honeycomb) · [Defensa continua](#defensa-continua) · [Red](#evaluación-ofensiva-autorizada-cybercorp-red) · [Aula](#aula-supervisada) · [Recuperación](#respaldo-y-recuperación) · [Plan](PLAN.md)
 
 | Quiero… | Herramienta | Resultado |
 |---|---|---|
@@ -22,7 +22,7 @@
 | Evaluar web, identidad, datos, equipos y nube | [Defensa continua](docs/DEFENSA.md) | 16 controles sobre métricas sintéticas o exportaciones autorizadas |
 | Comparar señales entre sensores | [Honeycomb](docs/HONEYCOMB.md) | Agregados por hora, salud de los sensores y [tendencias](docs/TENDENCIAS.md) |
 | Revisar decisiones por función | [Equipo](docs/EQUIPO.md) y [consejo](docs/CONSEJO.md) | 113 perfiles virtuales con responsables, supervisores y límites |
-| Planificar evaluación ofensiva autorizada (Red) | [CyberCorp Red](docs/red/README.md) | Plan por fases (0–6), 15 módulos con contrato y Fases 1–3 de práctica en loopback (núcleo mediado, adaptadores web/API/ataque y laboratorio sintético) |
+| Planificar evaluación ofensiva autorizada (Red) | [CyberCorp Red](docs/red/README.md) | Plan por fases (0–6), 15 módulos con contrato y práctica en loopback: 65 adaptadores, orquestador determinista y turno programado |
 
 ## Inicio rápido
 
@@ -206,6 +206,23 @@ Start-Process "$salida/aula/incidente/informe.html"
 | Nube | Auditoría, exposición sin aprobación y avisos críticos de dependencias |
 
 **Piloto privado.** El [piloto manual](docs/PILOTO.md) recoge tres métricas de un equipo Windows y el conteo de alertas críticas abiertas de Dependabot de un repositorio autorizado. Un acuse válido confirma la recepción del resultado firmado. Consulta el informe local para conocer el estado de los controles. Mantén las configuraciones, claves y mediciones de cada instalación fuera de Git.
+
+## Evaluación ofensiva autorizada (CyberCorp Red)
+
+La capa [CyberCorp Red](docs/red/README.md) vive separada en `red/` y no forma parte del contrato del aula ni de su CI pública. Practica el ciclo completo con fines de laboratorio en `127.0.0.1`, sin red externa, credenciales ni activos reales:
+
+- **Fases 0–1:** alcance deny-by-default, bitácora encadenada, `Motor` con aprobaciones humanas, presupuesto, tasa, timeout y parada, evidencia redactada e informes JSON/HTML verificables.
+- **Fases 2–3:** adaptadores de práctica para reconocimiento, web, API, infraestructura, nube, identidad, código, datos, ataque, pentest y vulnerabilidades; validación controlada y cadena de hasta cinco pasos con aprobación por paso.
+- **Fases 4–6:** equipo multiagente determinista por reglas (sin LLM), correlación Purple sobre exportación sintética, turno programado con deduplicación por ranura, bloqueo por pausa o vencimiento e historial de métricas.
+
+```powershell
+python -B -m red.modulos.laboratorio.objetivo --tipo portal --puerto 8080
+python -B -m red ejecutar --config config/red.toml.example --activo lab-web --capacidad web.cabeceras --parametro ruta=/portal --ahora 2026-12-21T12:00:00Z --correlacion practica
+python -B -m red orquestar --config config/red.toml.example --plan .local/plan.json --ahora 2026-12-21T12:00:00Z
+python -B -m red programar --config config/red.toml.example --horario .local/horario.json --ahora 2026-12-21T12:00:00Z
+```
+
+Los adaptadores de postura y Purple leen exportaciones sintéticas del objetivo `expediente`; el orquestador y el turno programado se invocan explícitamente, sin demonio ni proveedores externos. Consulta el [plan por fases](docs/red/PLAN.md), la [arquitectura](docs/red/ARQUITECTURA.md) y el [catálogo de módulos](docs/red/MODULOS.md) para el alcance y los límites de la práctica.
 
 ## Aula supervisada
 
