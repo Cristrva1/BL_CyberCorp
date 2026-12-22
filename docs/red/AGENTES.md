@@ -1,6 +1,6 @@
 # Equipo multiagente de ataque · diseño y contratos
 
-**Fase 4.** El equipo multiagente acelera la búsqueda, correlación y validación de debilidades, pero **no sustituye** el alcance, las aprobaciones ni la revisión humana. En Fase 1 este documento fija el diseño y los contratos; en la práctica actual el `Motor`, la bitácora y los adaptadores de `agentes` sobre exportaciones sintéticas (`agentes.orquestar`, `especialista`, `revisar`, `guardian`, `evaluar`) ya existen, pero no hay agentes LLM ni orquestador ejecutándose.
+**Fase 4.** El equipo multiagente acelera la búsqueda, correlación y validación de debilidades, pero **no sustituye** el alcance, las aprobaciones ni la revisión humana. En la práctica actual el `Motor`, la bitácora, los adaptadores de `agentes` sobre exportaciones sintéticas (`agentes.orquestar`, `especialista`, `revisar`, `guardian`, `evaluar`) y un orquestador determinista por reglas (`red/orquestador.py`) que despacha grafos JSON externos a través del `Motor` ya existen; no hay agentes LLM ni adaptador de modelo conectado.
 
 ## Principios de operación
 
@@ -127,14 +127,14 @@ Cada cambio de modelo, prompt, versión de herramienta o configuración exige re
 
 - **Fase 1 (implementado):** broker de capacidades (`Motor`) y bitácora encadenada listos para adaptadores deterministas.
 - **Fases 2-3 (práctica en loopback):** adaptadores de práctica para `reconocimiento`, `web`, `api`, `infraestructura`, `nube`, `identidad`, `codigo`, `datos`, `ataque` (`validar`, `cadena`, `retest`, `limpieza`), `pentest` y `vulnerabilidades` disponibles para evaluación determinista; sin agentes ni LLM conectados.
-- **Fases 4-5 (práctica en loopback):** adaptadores de `agentes` (orquestación, especialista, revisión independiente, guardián y evaluación), `ia` (inventario, permisos, inyección, fuga con canarios y auditoría) y `lab.deteccion` (correlación Purple) que contrastan exportaciones sintéticas del objetivo `expediente` contra reglas y verdad de referencia; no ejecutan un orquestador ni invocan modelos reales.
-- **Fase 4 (implementación pendiente):** orquestador por reglas en ejecución, tablero, roles y evaluación con adaptador LLM opcional.
+- **Fase 4 (práctica en loopback):** adaptadores de `agentes` (orquestación, especialista, revisión independiente, guardián y evaluación) y orquestador determinista por reglas (`red/orquestador.py`, `python -m red orquestar`) con grafo JSON externo, matriz fija de permisos fuera del prompt, asignación de especialistas, prevalidación de aprobaciones, tablero redactado por correlación y parada. No usa LLM ni adaptador de modelo.
+- **Fase 5 (práctica en loopback):** adaptadores de `ia` (inventario, permisos, inyección, fuga con canarios y auditoría) y `lab.deteccion` (correlación Purple) que contrastan exportaciones sintéticas del objetivo `expediente` contra reglas y verdad de referencia; no invocan modelos reales ni crean casos reales en `centro`/`defensa`.
 - **Fase 5 (pendiente):** especialistas IA/MCP reales, adaptadores multi-proveedor, restauración aislada real de respaldos y correlación Purple con telemetría viva de `defensa`/`centro`. Las cadenas controladas y la correlación Purple de práctica ya están en loopback.
-- **Fase 6:** operación programada con revisión humana y métricas históricas.
+- **Fase 6 (práctica parcial en loopback):** turno programado con `red/programacion.py` y `python -m red programar`: horario JSON externo, ranuras deterministas con deduplicación por reclamo atómico, bloqueo por ventana vencida o parada, aprobaciones por el `Motor` e historial redactado con métricas. Sin demonio, custodia externa ni sincronización real con `centro`/`defensa`.
 
 ## Decisiones abiertas
 
-- Formato exacto del tablero (SQLite local frente a archivos JSON por turno).
+- Formato exacto del tablero: en la práctica actual se guarda un JSON redactado por correlación en `<datos>/tableros/`; el histórico en SQLite local queda abierto para cuando exista más de un turno por engagement.
 - Catálogo de roles inicial mínimo (¿tres especialistas primero?) para evitar solapes.
 - Política de reintentos y presupuesto de coste cuando se use un modelo externo.
-- `Solicitud` y `Aprobacion` están definidos en `red/nucleo/contratos.py` (Fase 1); el esquema definitivo de `Dictamen` se cierra al implementar Fase 3.
+- `Solicitud`, `Aprobacion`, `Tarea`, `Plan` y `ResultadoTurno` están definidos en `red/nucleo/contratos.py`; el esquema definitivo de `Dictamen` se cerrará al incorporar verificación independiente con revisión humana/LLM.

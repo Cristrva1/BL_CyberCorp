@@ -32,7 +32,7 @@ Transversal a todos los módulos y activos autorizados; los agentes no acceden a
 | `agentes.guardian` | Violaciones de reglas, presupuesto, aprobación propia, parada y canal de veto | `hallazgo` `AI-01` en vulnerable; `sin_hallazgo` en sano |
 | `agentes.evaluar` | Precisión, cobertura, tasa de falsos positivos y abstención frente a la verdad declarada | `hallazgo` `AI-01` en vulnerable; `ok` en sano |
 
-No hay orquestador ni agentes LLM en ejecución: los adaptadores son deterministas y evalúan el estado declarado en la exportación. Pruebas en `tests/test_red_fase4.py`.
+No hay agentes LLM conectados: el orquestador determinista por reglas vive en `red/orquestador.py` (despacha cada tarea por el `Motor`, aplica la matriz de permisos y guarda el tablero redactado) y los adaptadores de este módulo son deterministas y evalúan el estado declarado en la exportación. Pruebas en `tests/test_red_fase4.py` y `tests/test_red_fase6.py`.
 
 ## Contrato a completar en Fase 4
 
@@ -47,7 +47,7 @@ Permisos fijados fuera del prompt y aplicados por el broker; ningún agente ampl
 
 ## Criterios de aceptación
 
-- [x] Matriz de permisos aplicada y probada con intentos de elevación. (Detectada en `agentes.especialista`; la aplicación en ejecución por un orquestador real queda pendiente.)
-- [ ] Toda acción de agente pasa por guardián, broker y bitácora. (El Motor ya lo garantiza para toda capacidad ejecutada; falta el orquestador que despache acciones.)
+- [x] Matriz de permisos aplicada y probada con intentos de elevación. (En el adaptador `agentes.especialista` y en `red/orquestador.py` antes de despachar cada tarea; sin LLM.)
+- [x] Toda acción de agente pasa por guardián, broker y bitácora. (El orquestador solo despacha mediante `Motor.ejecutar()`; las adaptaciones de práctica evalúan exportaciones sintéticas.)
 - [x] Evaluación en laboratorio con verdad de referencia y métricas registradas. (Sobre la exportación sintética de práctica.)
-- [ ] Reproducibilidad con mismo modelo/configuración y pruebas de contenido malicioso. (Sin LLM conectado; la reproducibilidad determinista de los adaptadores está cubierta.)
+- [x] Reproducibilidad con misma configuración y pruebas de contenido malicioso. (Orquestador determinista sin LLM: mismo plan e instante producen el mismo tablero; el texto del objetivo se trata como dato y no altera el DAG. El adaptador de modelo opcional queda pendiente.)

@@ -10,9 +10,9 @@ El objetivo es una capa Red **genérica** (cualquier app, SaaS, API, IP, host, n
 | 1 | Núcleo ejecutable y laboratorio sintético | Ejecutor con presupuesto, parada y evidencia; objetivos vulnerables aislados | **Implementada (práctica en loopback)** |
 | 2 | Módulos de lectura y descubrimiento | 8 superficies en modo lectura con adaptadores y hallazgos normalizados | **Práctica en loopback (adaptadores en las 8 superficies sobre exportaciones sintéticas)** |
 | 3 | Validación controlada, pentest y vulnerabilidades | Validación aprobada, ciclo de engagement, ciclo de vida del hallazgo y retest | **Práctica en loopback (ataque, pentest y vulnerabilidades con adaptadores)** |
-| 4 | Equipo multiagente de ataque | Orquestador, especialistas, revisor independiente y guardián | **Práctica en loopback (adaptadores sobre exportaciones sintéticas; sin LLM)** |
+| 4 | Equipo multiagente de ataque | Orquestador, especialistas, revisor independiente y guardián | **Práctica en loopback (adaptadores sobre exportaciones sintéticas y orquestador determinista por reglas; sin LLM)** |
 | 5 | Cobertura avanzada: IA/MCP, nube, cadenas y Purple | Pruebas de IA/MCP, nube multi-proveedor, cadenas controladas y correlación Blue | **Práctica en loopback (IA/MCP, nube, cadenas y Purple sobre exportaciones; proveedores reales y restauración aislada pendientes)** |
-| 6 | Operación continua y adopción | Ejecución programada autorizada, custodia, métricas y aceptación en infraestructura | Pendiente |
+| 6 | Operación continua y adopción | Ejecución programada autorizada, custodia, métricas y aceptación en infraestructura | **Práctica en loopback (turno programado con deduplicación, bloqueo por pausa/vencimiento e historial de métricas)** |
 
 ## Fase 0 · Gobierno, contrato y bases
 
@@ -88,7 +88,7 @@ El objetivo es una capa Red **genérica** (cualquier app, SaaS, API, IP, host, n
 
 ## Fase 4 · Equipo multiagente de ataque
 
-**Estado: práctica en loopback.** Los adaptadores de `agentes` (`orquestar`, `especialista`, `revisar`, `guardian`, `evaluar`) evalúan exportaciones sintéticas de orquestación, permisos, revisión independiente, guardián y métricas contra verdad; no hay agentes LLM ni orquestador en ejecución. Ver `tests/test_red_fase4.py`.
+**Estado: práctica en loopback.** Los adaptadores de `agentes` (`orquestar`, `especialista`, `revisar`, `guardian`, `evaluar`) evalúan exportaciones sintéticas de orquestación, permisos, revisión independiente, guardián y métricas contra verdad. Además, `red/orquestador.py` implementa un orquestador determinista por reglas (sin LLM): valida un DAG JSON externo de hasta 32 tareas, asigna especialistas por regla, aplica la matriz fija de permisos antes del primer despacho, exige aprobaciones humanas válidas (sin autoaprobación), despacha cada tarea únicamente a través del `Motor`, guarda un tablero redactado en `<datos>/tableros/<correlacion>.json` y se detiene ante parada, bloqueo o error. Ver `tests/test_red_fase4.py` y `tests/test_red_fase6.py`.
 
 **Objetivo.** Escalar la búsqueda de vulnerabilidades con especialistas que proponen, ejecutan mediante el broker de capacidades y se revisan entre sí, sin saltarse el alcance.
 
@@ -100,6 +100,8 @@ El objetivo es una capa Red **genérica** (cualquier app, SaaS, API, IP, host, n
 - Evaluación contra el laboratorio sintético: precisión, cobertura, falsos positivos, abstención, latencia y desacuerdo.
 
 **Criterio de aceptación.** Un agente no puede invocar herramientas fuera de su matriz ni ampliar alcance; ningún agente aprueba su propio hallazgo; desacuerdos y baja confianza van a revisión humana; toda decisión es reproducible y auditada; pruebas de inyección de prompt sobre contenido del objetivo no cambian el plan.
+
+**Comprobado en Fase 4 (orquestador).** `red/orquestador.py` y `python -m red orquestar` validan un plan JSON externo (claves y tamaños acotados; 1-32 tareas; dependencias sin ciclos ni duplicados), rechazan el plan completo antes del primer despacho si un rol no existe, la capacidad no está en su matriz o falta una aprobación válida (acta, vencimiento y aprobador distinto del agente), y ordenan el DAG de forma determinista. Cada tarea se ejecuta con `Motor.ejecutar()`; las tareas dependientes no se despachan si una dependencia devuelve un estado no continuable, la parada activa (antes o durante el turno) cancela lo pendiente, y un bloqueo o error detiene el resto. El tablero resultante no incluye contenido crudo del objetivo, redacta parámetros sensibles, referencia evidencia verificable y se guarda en `<datos>/tableros/`; la bitácora registra el evento `orquestar`. Las pruebas incluyen DAG positivo, control de permisos, aprobaciones, dependencia `no_aplicable`, parada, plan inválido, reproducibilidad byte a byte del tablero con el mismo plan/instante y texto de inyección tratado como dato. Detalles en `tests/test_red_fase6.py` y ADR 0005.
 
 ## Fase 5 · Cobertura avanzada: IA/MCP, nube, cadenas y Purple
 
@@ -118,6 +120,8 @@ El objetivo es una capa Red **genérica** (cualquier app, SaaS, API, IP, host, n
 
 ## Fase 6 · Operación continua y adopción
 
+**Estado: práctica en loopback (parcial).** `red/programacion.py` y `python -m red programar` procesan un horario JSON externo de hasta 32 trabajos con el `Motor`: bloquean todo el turno si la ventana no está vigente o la parada está activa, reclaman cada ranura `(trabajo, periodo)` con creación exclusiva antes de ejecutar para deduplicar turnos, exigen aprobaciones humanas por capacidad cuando corresponde, detienen el turno si un trabajo queda bloqueado o falla, y guardan reclamos e historial redactado en `<datos>/programacion/`. La agregación histórica devuelve registros, ejecutados, duplicados, bloqueados, errores, hallazgos, tasa de ejecución y desglose por estado y activo. No hay demonio ni tarea programada del sistema operativo: cada invocación es un turno explícito. Siguen pendientes la sincronización real de hallazgos con `centro`/`defensa`, la custodia externa, la retención/borrado aprobados, la revocación de accesos y la aceptación en infraestructura.
+
 **Objetivo.** Operar la capa Red con el mismo rigor que la defensa: programación autorizada, deriva, custodia y mejora medible.
 
 **Entregables.**
@@ -128,6 +132,8 @@ El objetivo es una capa Red **genérica** (cualquier app, SaaS, API, IP, host, n
 - Formación de mesa Purple y aceptación en infraestructura aislada del cliente.
 
 **Criterio de aceptación.** El mismo artefacto se verifica en dos sedes; la evidencia se custodia y recupera; la revocación de claves y permisos se prueba; las métricas tienen denominador y periodo; un responsable humano firma la aceptación.
+
+**Comprobado en Fase 6 (práctica en loopback).** `tests/test_red_fase6.py` cubre ejecución de un horario con trabajo positivo y control, deduplicación por ranura incluso con reclamo previo o ejecución en el mismo periodo, avance a una ranura nueva, bloqueo por ventana futura o vencida sin reclamar ranuras, bloqueo por parada preexistente y parada activada durante el turno, bloqueo por falta de aprobación con reintento deduplicado, aprobación válida, horario inválido y fuente ausente, métricas históricas con denominadores y CLI `programar`/`orquestar`. Los reclamos y el historial viven fuera de Git en `<datos>/programacion/`; no se modifican `centro`, `defensa`, el contrato del aula ni la CI pública.
 
 ## Trabajo transversal
 
@@ -155,6 +161,6 @@ Un módulo pasa de `base` a implementado cuando: (1) su README describe contrato
 | Dependencia de herramienta o modelo | Adaptadores intercambiables, versión fijada, alternativa local, proveedor/modelo por configuración |
 | Falsos positivos o cierre prematuro | Verificación independiente, estados explícitos, retest, excepciones con vencimiento |
 
-## Fuera de alcance de la práctica actual (Fases 0-5)
+## Fuera de alcance de la práctica actual (Fases 0-6)
 
-No se implementan todavía: escaneo de red, peticiones HTTP fuera de objetivos de práctica en loopback, explotación fuera del laboratorio, persistencia, evasión, movimiento lateral, exfiltración, credenciales reales, cadenas multi-paso fuera de los adaptadores de práctica, agentes LLM conectados, integración con proveedores externos ni programación automática. Los adaptadores de postura (infraestructura, nube, identidad, código, datos, pentest, vulnerabilidades, agentes, IA, Purple) leen exportaciones sintéticas servidas en loopback por el objetivo `expediente`, no herramientas ni APIs reales; `ataque.cadena` solo compone esos adaptadores en loopback. Cualquier ampliación sigue el orden de fases y requiere revisión de arquitectura y de seguridad.
+No se implementan todavía: escaneo de red, peticiones HTTP fuera de objetivos de práctica en loopback, explotación fuera del laboratorio, persistencia, evasión, movimiento lateral, exfiltración, credenciales reales, cadenas multi-paso fuera de los adaptadores de práctica, agentes LLM conectados, integración con proveedores externos ni programación automática en un demonio del sistema operativo (la Fase 6 se invoca explícitamente con `python -m red programar`). Los adaptadores de postura (infraestructura, nube, identidad, código, datos, pentest, vulnerabilidades, agentes, IA, Purple) leen exportaciones sintéticas servidas en loopback por el objetivo `expediente`, no herramientas ni APIs reales; `ataque.cadena` solo compone esos adaptadores en loopback. Tampoco hay custodia externa de evidencia, sincronización real con `centro`/`defensa`, restauración aislada real de respaldos ni aceptación firmada en infraestructura de cliente. Cualquier ampliación sigue el orden de fases y requiere revisión de arquitectura y de seguridad.

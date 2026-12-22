@@ -12,6 +12,8 @@ from .evidencia import AlmacenEvidencia, Bitacora
 from .informes import construir_informe, guardar_informe, verificar_archivo_informe
 from .modulos import MODULOS, capacidades
 from .nucleo import Aprobacion, Motor, Parada, Solicitud
+from .orquestador import Orquestador, cargar_plan_orquestacion
+from .programacion import Programador, cargar_horario
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -61,6 +63,24 @@ def _parser() -> argparse.ArgumentParser:
     verificar = sub.add_parser("verificar")
     verificar.add_argument("--config", type=Path, default=DEFAULT)
     verificar.add_argument("--informe", type=Path, help="Informe JSON o HTML a verificar.")
+    orquestar = sub.add_parser("orquestar")
+    orquestar.add_argument("--config", type=Path, default=DEFAULT)
+    orquestar.add_argument("--plan", type=Path, required=True,
+                           help="Plan JSON externo con el grafo de tareas.")
+    orquestar.add_argument("--ahora", help="Instante UTC ISO-8601 para evaluar la ventana.")
+    orquestar.add_argument("--aprobacion", action="append", default=[],
+                           help="Capacidad aprobada explícitamente por una persona.")
+    orquestar.add_argument("--aprobador", default="",
+                           help="Persona que aprueba; obligatoria si hay aprobaciones.")
+    programar = sub.add_parser("programar")
+    programar.add_argument("--config", type=Path, default=DEFAULT)
+    programar.add_argument("--horario", type=Path, required=True,
+                           help="Horario JSON externo con los trabajos programados.")
+    programar.add_argument("--ahora", help="Instante UTC ISO-8601 para evaluar ventana y ranura.")
+    programar.add_argument("--aprobacion", action="append", default=[],
+                           help="Capacidad aprobada explícitamente por una persona.")
+    programar.add_argument("--aprobador", default="",
+                           help="Persona que aprueba; obligatoria si hay aprobaciones.")
     return parser
 
 
@@ -181,6 +201,22 @@ def _ejecutar(args) -> int:
             "valido": valido,
         }, ensure_ascii=False, indent=2))
         return 0 if valido else 2
+    if args.accion == "orquestar":
+        plan = cargar_plan_orquestacion(args.plan)
+        resultado = Orquestador(cfg).ejecutar(
+            plan, aprobaciones=_aprobaciones(args, cfg), ahora=args.ahora,
+        )
+        print(json.dumps(resultado.a_dict(), ensure_ascii=False, indent=2))
+        return 0 if resultado.estado in ("completado", "parcial") else 2
+    if args.accion == "programar":
+        horario = cargar_horario(args.horario)
+        resultado = Programador(cfg).ejecutar(
+            horario, aprobaciones=_aprobaciones(args, cfg), ahora=args.ahora,
+        )
+        print(json.dumps(resultado.a_dict(), ensure_ascii=False, indent=2))
+        if resultado.estado in ("completado", "duplicado"):
+            return 0
+        return 1 if resultado.estado == "error" else 2
     if args.accion == "ejecutar":
         capacidad = _buscar(args.capacidad)
         momento = instante(args.ahora)

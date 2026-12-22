@@ -31,7 +31,7 @@ config/red.toml ──► alcance.py (validación + guardián deny-by-default)
  laboratorio sintético (objetivo aislado + verdad de referencia + detección Blue)
 ```
 
-En la práctica actual (Fases 0-5) existen `alcance.py`, el catálogo `modulos/`, `evidencia.py` (bitácora y almacén de evidencia), `nucleo/` (Motor, controles y registro de 65 adaptadores), `informes.py`, la CLI completa, los objetivos sintéticos de `modulos/laboratorio/` (`portal`, `api` y `expediente`) y adaptadores de práctica en `reconocimiento`, `web`, `api`, `infraestructura`, `nube`, `identidad`, `codigo`, `datos`, `ataque`, `pentest`, `vulnerabilidades`, `agentes`, `ia` y `laboratorio` (`lab.deteccion`). El módulo `informes` mantiene su contrato sin adaptador registrado y, en `laboratorio`, `lab.objetivos`, `lab.casos` y `lab.regresion` aún no tienen adaptador; los adaptadores de postura y `lab.deteccion` leen exportaciones JSON sintéticas del objetivo `expediente` y no herramientas ni APIs reales.
+En la práctica actual (Fases 0-6) existen `alcance.py`, el catálogo `modulos/`, `evidencia.py` (bitácora y almacén de evidencia), `nucleo/` (Motor, controles y registro de 65 adaptadores), `informes.py`, `orquestador.py` (DAG determinista por reglas), `programacion.py` (turno programado con deduplicación), `entrada_json.py`, la CLI completa, los objetivos sintéticos de `modulos/laboratorio/` (`portal`, `api` y `expediente`) y adaptadores de práctica en `reconocimiento`, `web`, `api`, `infraestructura`, `nube`, `identidad`, `codigo`, `datos`, `ataque`, `pentest`, `vulnerabilidades`, `agentes`, `ia` y `laboratorio` (`lab.deteccion`). El módulo `informes` mantiene su contrato sin adaptador registrado y, en `laboratorio`, `lab.objetivos`, `lab.casos` y `lab.regresion` aún no tienen adaptador; los adaptadores de postura y `lab.deteccion` leen exportaciones JSON sintéticas del objetivo `expediente` y no herramientas ni APIs reales.
 
 ## Modelo genérico de activos
 
@@ -120,7 +120,15 @@ Límites que aplica el `Motor` (`red/nucleo/ejecutor.py`):
 
 El kill switch (`Parada`) detiene el turno antes de despachar la siguiente tarea del plan, antes de nuevas acciones y antes de cada petición adicional declarada por el adaptador (`ctx.comprobar_parada()`); una petición ya en curso termina o agota su timeout.
 
-El guardián decide el permiso; el Motor hace cumplir ritmo, presupuesto, concurrencia, timeout, parada y evidencia. La deduplicación de turnos y la ejecución programada quedan para la Fase 6.
+El guardián decide el permiso; el Motor hace cumplir ritmo, presupuesto, concurrencia, timeout, parada y evidencia.
+
+## Orquestación determinista y turno programado (Fases 4 y 6)
+
+- **Orquestador (`red/orquestador.py`):** lee un plan JSON externo acotado (`entrada_json.py`), comprueba el catálogo, la matriz fija `ROLES`/capacidad y las aprobaciones humanas antes del primer despacho, ordena el DAG, y ejecuta cada tarea exclusivamente con `Motor.ejecutar()`. No es un adaptador paraguas: no invoca capacidades por su cuenta. Las dependencias en `{ok, sin_hallazgo, hallazgo}` permiten continuar; un estado no continuable deja pendientes las tareas dependientes y marca el turno `parcial`. La parada, un bloqueo o un error detienen el turno. El tablero redactado se guarda en `<datos>/tableros/<correlacion>.json` y la bitácora registra `orquestar`. No usa LLM ni contenido del objetivo como instrucción.
+- **Turno programado (`red/programacion.py`):** procesa un horario JSON externo de hasta 32 trabajos a la hora indicada, sin demonio ni cron propio. Antes de reclamar ranuras comprueba la ventana y la parada; cada trabajo se ejecuta por el `Motor` con las aprobaciones aportadas. La ranura determinista `(trabajo, cada_minutos)` se reclama creando `<datos>/programacion/turnos/<id>-<ranura>.json` con exclusión (`x`), de modo que dos invocaciones concurrentes no repitan el turno; el reclamo se cierra con el resultado y el historial redactado se agrega en `<datos>/programacion/historial.jsonl` para métricas por estado y activo. Un trabajo bloqueado o con error detiene el resto del turno.
+- **CLI:** `orquestar` y `programar` exponen ambos flujos con configuración externa y aprobaciones explícitas (`--aprobacion`/`--aprobador`). No modifican el contrato del aula, la CI pública, `centro` ni `defensa`.
+
+La deduplicación y el historial son locales al directorio `<datos>` configurado; la custodia externa, la sincronización real con `centro`/`defensa` y la programación mediante un planificador del sistema operativo quedan fuera de la práctica actual.
 
 ## Anatomía de un módulo
 

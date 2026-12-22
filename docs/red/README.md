@@ -1,8 +1,8 @@
 # CyberCorp Red · evaluación ofensiva autorizada
 
-**Estado: Fases 0-5 con práctica en loopback (Fases 2 y 3 con adaptadores sobre objetivos y exportaciones sintéticas; Fases 4 y 5 parciales).** La capa define el planteamiento completo de un sistema Red genérico para apps web, APIs, SaaS, IP/hosts, infraestructura, nube, identidad, código, datos, IA/MCP y equipos multiagente. La Fase 0 dejó el modelo de dominio, el guardián de alcance, la bitácora encadenada, el catálogo de módulos y la planificación auditada. La Fase 1 añade el **Motor** mediado (aprobación humana, presupuesto, tasa, concurrencia, timeout y parada), el almacén de evidencia redactada con manifiestos verificables, informes JSON/HTML con huella SHA-256, dos objetivos sintéticos locales (portal y API) en loopback y los primeros adaptadores de práctica. Las Fases 2 y 3 añaden adaptadores de práctica para `reconocimiento`, `web`, `api`, `infraestructura`, `nube`, `identidad`, `codigo`, `datos`, `ataque`, `pentest` y `vulnerabilidades`; las Fases 4 y 5 añaden los adaptadores de `agentes` e `ia`, la cadena multi-paso controlada (`ataque.cadena`) y la correlación Purple (`lab.deteccion`). Los objetivos sintéticos de portal y API cubren HTTP; un tercer objetivo, `expediente`, sirve exportaciones JSON de práctica (vulnerables y controles sanos) para diez dominios.
+**Estado: Fases 0-6 con práctica en loopback (Fases 2 y 3 con adaptadores sobre objetivos y exportaciones sintéticas; Fases 4-6 parciales).** La capa define el planteamiento completo de un sistema Red genérico para apps web, APIs, SaaS, IP/hosts, infraestructura, nube, identidad, código, datos, IA/MCP y equipos multiagente. La Fase 0 dejó el modelo de dominio, el guardián de alcance, la bitácora encadenada, el catálogo de módulos y la planificación auditada. La Fase 1 añade el **Motor** mediado (aprobación humana, presupuesto, tasa, concurrencia, timeout y parada), el almacén de evidencia redactada con manifiestos verificables, informes JSON/HTML con huella SHA-256, dos objetivos sintéticos locales (portal y API) en loopback y los primeros adaptadores de práctica. Las Fases 2 y 3 añaden adaptadores de práctica para `reconocimiento`, `web`, `api`, `infraestructura`, `nube`, `identidad`, `codigo`, `datos`, `ataque`, `pentest` y `vulnerabilidades`; las Fases 4 y 5 añaden los adaptadores de `agentes` e `ia`, la cadena multi-paso controlada (`ataque.cadena`) y la correlación Purple (`lab.deteccion`). La Fase 4 incorpora además un orquestador determinista por reglas (`red/orquestador.py`) que despacha planes JSON externos por el `Motor` con matriz de permisos y tablero redactado, y la Fase 6 un turno programado con deduplicación de ranuras, bloqueo por pausa/vencimiento e historial de métricas (`red/programacion.py`). Los objetivos sintéticos de portal y API cubren HTTP; un tercer objetivo, `expediente`, sirve exportaciones JSON de práctica (vulnerables y controles sanos) para diez dominios.
 
-**Límite de la práctica actual:** solo se ejecuta contra los objetivos de práctica en `127.0.0.1`; no hay red externa, activos reales, credenciales ni herramientas de terceros. Los adaptadores de postura (`infraestructura`, `nube`, `identidad`, `codigo`, `datos`, `pentest`, `vulnerabilidades`, `agentes`, `ia`) y `lab.deteccion` leen exportaciones sintéticas del objetivo `expediente` y no invocan proveedores ni herramientas reales. `ataque.cadena` solo compone adaptadores de práctica en loopback, con aprobación por paso y modo `ataque_controlado`; la correlación Purple se calcula sobre una exportación sintética y no crea casos reales en `centro`/`defensa`. No hay agentes LLM conectados ni restauración real de respaldos, y el estado de todos los módulos permanece en `base` hasta completar sus fases con herramientas reales.
+**Límite de la práctica actual:** solo se ejecuta contra los objetivos de práctica en `127.0.0.1`; no hay red externa, activos reales, credenciales ni herramientas de terceros. Los adaptadores de postura (`infraestructura`, `nube`, `identidad`, `codigo`, `datos`, `pentest`, `vulnerabilidades`, `agentes`, `ia`) y `lab.deteccion` leen exportaciones sintéticas del objetivo `expediente` y no invocan proveedores ni herramientas reales. `ataque.cadena` solo compone adaptadores de práctica en loopback, con aprobación por paso y modo `ataque_controlado`; la correlación Purple se calcula sobre una exportación sintética y no crea casos reales en `centro`/`defensa`. El orquestador y el turno programado son deterministas y no usan LLM; la programación no instala un demonio ni un cron del sistema operativo, se invoca con `python -m red programar`. No hay agentes LLM conectados, restauración real de respaldos, custodia externa de evidencia ni sincronización real con `centro`/`defensa`, y el estado de todos los módulos permanece en `base` hasta completar sus fases con herramientas reales.
 
 > La capa Red vive en `red/` y es independiente del contrato del aula (`PROJECT.md`), del centro y de la CI pública. No modifica sus garantías ni sus datos.
 
@@ -18,6 +18,7 @@
 | [ADR 0002](../adr/0002-red-validacion-controlada-en-laboratorio.md) | Validación controlada en laboratorio: reautorización del origen, subcontexto y limpieza verificada |
 | [ADR 0003](../adr/0003-red-adaptadores-de-practica-sobre-exportaciones-sinteticas.md) | Adaptadores de práctica sobre exportaciones sintéticas en loopback (objetivo `expediente`) |
 | [ADR 0004](../adr/0004-red-cadena-controlada-y-correlacion-purple.md) | Cadena multi-paso controlada y correlación Purple de práctica en loopback |
+| [ADR 0005](../adr/0005-red-orquestacion-determinista-y-turno-programado.md) | Orquestador determinista por reglas y turno programado con deduplicación en loopback |
 | [Configuración de ejemplo](../../config/red.toml.example) | Contrato TOML externo: ventana, modo, límites y activos autorizados |
 
 ## Mapa de módulos
@@ -48,7 +49,7 @@
 | `red/alcance.py` | Carga TOML estricta, ventana UTC, activos allowlist, deny-by-default, exclusiones, modos y aprobación humana |
 | `red/evidencia.py` | Redacción de campos sensibles, bitácora JSONL encadenada y (Fase 1) almacén de evidencia con manifiestos |
 | `red/modulos/` | 15 módulos separados con catálogo declarativo de capacidades; todos en estado `base` |
-| `red/cli.py` + `red/__main__.py` | Comandos de Fase 0 (`estado`, `validar`, `modulos`, `capacidades`, `planificar`) y de Fase 1 (`ejecutar`, `parar`, `reanudar`, `verificar`) |
+| `red/cli.py` + `red/__main__.py` | Comandos de Fase 0 (`estado`, `validar`, `modulos`, `capacidades`, `planificar`), de Fase 1 (`ejecutar`, `parar`, `reanudar`, `verificar`) y de Fases 4/6 (`orquestar`, `programar`) |
 | `config/red.toml.example` | Configuración externa de ejemplo con tres activos de laboratorio en `127.0.0.1`: `lab-web`, `lab-api` y `lab-expediente` |
 | `tests/test_red_base.py` | Pruebas de catálogo, configuración inválida, alcance, modos, aprobación, redacción, bitácora y CLI |
 
@@ -80,7 +81,7 @@
 | `tests/test_red_fase2.py` | Pruebas de reconocimiento, web y API: positivos, negativos, `no_aplicable`, `sin_datos`, allowlist, aprobaciones, redacción y CLI |
 | `tests/test_red_fase3.py` | Pruebas de `ataque.validar`, `retest`, `limpieza`, `cadena` (positiva, control sano, detención y rechazos), reautorización del origen, evidencia/informe y CLI |
 
-## Piezas añadidas en Fases 4-5 (práctica en loopback sobre exportaciones)
+## Piezas añadidas en Fases 4-6 (práctica en loopback sobre exportaciones)
 
 | Archivo | Qué aporta |
 |---|---|
@@ -97,6 +98,10 @@
 | `red/modulos/ia/adaptadores/` | `ia.inventario`, `ia.permisos` y `ia.auditoria` (`AI-01`), `ia.inyeccion` e `ia.fuga` (`AI-01`, con aprobación) |
 | `red/modulos/laboratorio/adaptadores/deteccion.py` | `lab.deteccion`: valida la exportación Purple y correlaciona ataque sintético → telemetría → alerta → caso en `defensa`/`centro`; mide cobertura de detección y de caso, latencia y brechas (`OBS-01`) |
 | `tests/test_red_fase4.py` | Pruebas de las 10 superficies sobre `expediente`: vulnerable/control sano, Purple, aprobaciones, fuente ausente, allowlist, parada, redacción de secretos, evidencia, bitácora y CLI |
+| `red/entrada_json.py` | Lectura y validación acotada de planes y horarios JSON externos (tamaño máximo, claves de parámetros simples y JSON sin NaN) |
+| `red/orquestador.py` | Orquestador determinista por reglas (Fase 4): DAG externo de 1-32 tareas, matriz fija de roles/permisos, asignación de especialistas, prevalidación de aprobaciones, despacho solo por `Motor`, tablero redactado en `<datos>/tableros/` y parada |
+| `red/programacion.py` | Turno programado (Fase 6): horario externo de 1-32 trabajos, ranuras deterministas, reclamo atómico para deduplicar, bloqueo por ventana/parada, historial redactado y métricas por estado y activo |
+| `tests/test_red_fase6.py` | Pruebas del orquestador y del turno programado: DAG, permisos, aprobaciones, dependencias, parada, inyección, reproducibilidad, deduplicación, ventana vencida, horario inválido, métricas y CLI `orquestar`/`programar` |
 
 Los adaptadores de exportación validan la forma del JSON y devuelven `sin_datos` si la fuente falta, no responde o es inválida. Todos usan solo `laboratorio`, loopback y rutas de `ubicacion.rutas`; las capacidades con aprobación humana (`infra.acceso`, `identidad.flujos`, `datos.exposicion`, `datos.respaldo`, `pentest.ejecutar`, `ia.inyeccion`, `ia.fuga`) se deniegan sin ella.
 
@@ -153,11 +158,48 @@ python -B -m red ejecutar --config <ruta-config-privada> --activo lab-web --capa
 
 La configuración de ejemplo se mantiene en `simulacion`; no se recomienda cambiar el ejemplo versionado para probar el modo de ataque.
 
+### Orquestación por reglas y turno programado
+
+`orquestar` lee un plan JSON externo con `version: 1`, `correlacion`, `activo` y entre 1 y 32 `tareas` (`id`, `capacidad`, `parametros`, `depende_de`, `agente`, `activo`, `motivo`, `recurso`). Asigna un rol por regla si no se indica `agente`, aplica la matriz fija de permisos antes de despachar y exige `--aprobacion <capacidad> --aprobador <persona>` para las tareas que la requieran. Guarda el tablero redactado en `<datos>/tableros/<correlacion>.json`.
+
+```json
+{
+  "version": 1,
+  "correlacion": "practica-orquesta",
+  "activo": "lab-web",
+  "tareas": [
+    {"id": "recon", "capacidad": "recon.inventario"},
+    {"id": "cabeceras", "capacidad": "web.cabeceras", "parametros": {"ruta": "/portal"}, "depende_de": ["recon"]}
+  ]
+}
+```
+
+```powershell
+python -B -m red orquestar --config config/red.toml.example --plan .local/plan.json --ahora 2026-12-21T12:00:00Z
+```
+
+`programar` lee un horario JSON externo con `version: 1` y entre 1 y 32 `trabajos` (`id`, `activo`, `capacidad`, `cada_minutos` de 1 a 10080, `parametros`, `agente`, `motivo`, `recurso`). Cada trabajo se ejecuta en su ranura determinista; un reclamo atómico en `<datos>/programacion/turnos/` impide repetir la misma ranura, y el historial redactado queda en `<datos>/programacion/historial.jsonl`. La salida incluye `metricas` por estado y activo. Si la ventana no está vigente o la parada está activa, no se reclama ninguna ranura ni se ejecuta nada.
+
+```json
+{
+  "version": 1,
+  "trabajos": [
+    {"id": "cabeceras", "activo": "lab-web", "capacidad": "web.cabeceras", "cada_minutos": 60, "parametros": {"ruta": "/portal"}}
+  ]
+}
+```
+
+```powershell
+python -B -m red programar --config config/red.toml.example --horario .local/horario.json --ahora 2026-12-21T12:00:00Z
+```
+
+`orquestar` devuelve `0` si el plan se completa (o queda parcial por una dependencia no continuable) y `2` si se rechaza o detiene; `programar` devuelve `0` si ejecuta o deduplica, `2` si bloquea/detiene y `1` si un trabajo termina en error. Ambos devuelven `1` ante archivos inválidos o ausentes. No hay tarea programada del sistema operativo: la ejecución periódica se invoca explícitamente desde el planificador del entorno autorizado.
+
 ## Pruebas
 
 ```powershell
 python -B -m compileall -q red
-python -B -m unittest tests.test_red_base tests.test_red_fase1 tests.test_red_fase2 tests.test_red_fase3 tests.test_red_fase4 -v
+python -B -m unittest tests.test_red_base tests.test_red_fase1 tests.test_red_fase2 tests.test_red_fase3 tests.test_red_fase4 tests.test_red_fase6 -v
 ```
 
 `ejecutar` devuelve `0` si la acción se ejecuta (incluido un resultado `sin_datos`), `2` si el guardián, la aprobación o la parada la bloquean, y `1` ante error del adaptador, timeout o argumentos. La salida es JSON redactado con decisión, resultado, evidencia y cupo restante. `verificar` recalcula la huella del informe y comprueba la bitácora encadenada y los manifiestos; devuelve `2` si algo no cuadra.
